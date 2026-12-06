@@ -1,0 +1,12 @@
+{
+  "revision": "a4b1f8a040fa82782b34578bc37293f215d0e908",
+  "source": "https://github.com/azerothcore/azerothcore-wotlk/tree/a4b1f8a040fa82782b34578bc37293f215d0e908/data/sql/base/db_world",
+  "eligible_item_ids": 18524,
+  "groups": 92,
+  "loot_tables": 56,
+  "sha256": {
+    "item_template.sql": "bd4859be01946ca1521f7896f558f665e1e1d98890757a3df30e717b62768cc6",
+    "disenchant_loot_template.sql": "241a5b646cfbf42c2a657eacaaf4c4f896a38c28d1d7c6e8be6853bc29ea4931"
+  },
+  "limits": "Reference eligibility and loot only. Native spell execution is authoritative. No measured Warmane probabilities; missing item/price remains unknown."
+}

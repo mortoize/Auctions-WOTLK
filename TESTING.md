@@ -1,0 +1,15 @@
+# Testing
+
+Python 3.13 and the Lupa Lua 5.1 backend are used for portable checks.
+
+```text
+python -m pip install -r requirements-ci.txt
+python Development/publication.py dependencies
+python Development/publication.py ci
+```
+
+CI checks explicit publication inputs, installer roots, original-client TOCs, XML closure, Lua 5.1 syntax, deterministic/immutable archives and the behavioral commands declared in release-manifest.json. Cross-addon inputs are pinned by commit. Dependencies are checked out beside this repository under their canonical addon names.
+
+Historical/native suites may additionally need the original WotLK ElvUI/FrameXML, old archives or private external data; these inputs are not bundled. Native UI cursor/render, protected combat behavior, cold login and raid/FPS acceptance remain separate checks. The publication workflow does not claim these from mocks.
+
+Public CI runs test_public_runtime.py: domain, profession, purchase and widget-model scenarios. The historical run_tests.py additionally requires local FrameXML, installed ElvUI, Skillet and old release fixtures; it is a separate native-body acceptance suite and is not reported as public CI coverage.

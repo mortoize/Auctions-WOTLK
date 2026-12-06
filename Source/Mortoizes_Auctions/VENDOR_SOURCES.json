@@ -1,0 +1,43 @@
+{
+  "commit": "a4b1f8a040fa82782b34578bc37293f215d0e908",
+  "sql_source": "https://github.com/azerothcore/azerothcore-wotlk/tree/a4b1f8a040fa82782b34578bc37293f215d0e908/data/sql/base/db_world",
+  "dbc_source": "https://github.com/wowgaming/client-data/releases/tag/v20.0",
+  "vendor_locations": 1149,
+  "covered_materials": 33,
+  "missing_materials": [],
+  "recipe_spells_with_locations": 386,
+  "recipe_spells_total": 389,
+  "missing_recipe_spells": [
+    26887,
+    45546,
+    56977
+  ],
+  "trainer_model": "creature_default_trainer + trainer_spell; npc_trainer fallback; Spell learn effects; SkillLineAbility skill-learn rewards",
+  "limits": "Fixed primary spawns, phase 1, outdoor continents. Exchange currency/material costs are marked but not priced. Faction filtering does not guarantee reputation access or stock. Warmane may differ. Dalaran floor is inferred from spawn altitude.",
+  "inputs": {
+    "commit.txt": "20349eb8f64d040098f519ed6344810396f35a863047fa073172c88f8ad57aad",
+    "creature.sql": "f54ddfe7ee00080b4b0bc970a809d6f947f6fb2627dbcd67e92b402fb34cb701",
+    "creature_default_trainer.sql": "1464a890dc7129f6313c663cbb1815e27736f274b4c4c37c83640068ace8569b",
+    "creature_template.sql": "0066e4fd35b809986dd325487515087f5a95f4ffe50ea03846c8d8bf5196870a",
+    "DBCStructure.h": "77294144cb34a2660ae8769c067334498db5170d838fbefa4892c78a38dc3f70",
+    "DungeonMap.dbc": "aa31db35a2266694d8318c410712a18540d86469e3d6134eb648a1d9694f21f5",
+    "DungeonMapChunk.dbc": "c9fda294ce565501518aa782957a5fe45d92147a79c34a5f29493194a8d318c3",
+    "FactionTemplate.dbc": "0e5aae3ec23aea267afcff265386c78719c17ada1cc443d010372fb0e3e63f8a",
+    "factiontemplate_dbc.sql": "36b786136e19ac44a46b047bc41e3490e4c9c2541e41e412ae696d55bb46e746",
+    "item_template.sql": "bd4859be01946ca1521f7896f558f665e1e1d98890757a3df30e717b62768cc6",
+    "npc_trainer.sql": "a76950bfaa51d743e478e7ffc7d82a70117a3f0c81e336d814c717c34d664428",
+    "npc_vendor.sql": "75299694cb741ebc7b76f8f84c418236cc9d11b968ed028f9c6f49c9be0ebc80",
+    "Player.cpp": "c0525c2b84031bd42847ae87605c92a02d12f9a46d9d1be2c3e40ed960ff4726",
+    "SkillLineAbility.dbc": "4154b833d6a26b9b9ce53851d56cb594f0813c0936a72ec89f933cc69abe42c3",
+    "skilllineability_dbc.sql": "375a7591aee7df44dfda42048406a9b2e5ae3abb8beb99db14435f3643fef00c",
+    "Spell.dbc": "d5cce1a83550dcfa9eb2f0251dbb11fd24c272534b2b1a9b230924a44d817ab3",
+    "SpellMgr.cpp": "693c8bb591b9c5f19345c1816ee812d338d113b16c919377e26c815d32ec42e0",
+    "spell_dbc.sql": "4244b73996af464366d3ad857008b202f188e9c2247aea0931b25ba3109ef5f8",
+    "trainer.sql": "50cfa25ffb0e84e654edf1d090807782cc299542aff617d3fdbb59afd64fc04b",
+    "trainer_spell.sql": "18f3e7fcedcfc9bed4d47551d014c1b009dc359bb003e6415d3f59c66f5690b4",
+    "WorldMapArea.dbc": "90e1ec678c8226c76f4dd9f7904f05a4cb0a58c8b4d386719b24949bd55925bb",
+    "worldmaparea_dbc.sql": "e8ea5eac377689ba44edabc31b0182d4538f1dfd1779fa5611aa13fa59a19d23"
+  },
+  "auction_recipe_books": 33,
+  "vendor_only_recipe_books": 12
+}

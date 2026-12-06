@@ -1,0 +1,181 @@
+{
+  "description": "Local-only inputs excluded from Git; hashes identify existing fixtures, not download permissions. Existing research scripts and provenance documents describe origins.",
+  "files": [
+    {
+      "path": "Development/Backups/live-before-beta24-20261115-114132.zip",
+      "bytes": 297943,
+      "sha256": "c38d9eda173f33c77f5c881e421fc051dda2ceede16297be539bb0e942c309eb"
+    },
+    {
+      "path": "Development/Backups/live-before-beta27-20261115-120844.zip",
+      "bytes": 300627,
+      "sha256": "ebb6beddda80029a8af157f215a95d243aeaea77d4c254fa0f36d2ef836ebe70"
+    },
+    {
+      "path": "Development/Backups/live-before-beta30-20261115-131532.zip",
+      "bytes": 305309,
+      "sha256": "8b7ba0900f19879e876ec47f798490e2fa7c779421d1c4750c58cb0087acdeda"
+    },
+    {
+      "path": "Development/Backups/live-before-beta31-20261115-132309.zip",
+      "bytes": 308707,
+      "sha256": "22d677f2ae6f29453fe20ad4ccc4cacbba8de6da64692441b4a526425f46219b"
+    },
+    {
+      "path": "Development/VendorImport/creature.sql",
+      "bytes": 15059945,
+      "sha256": "f54ddfe7ee00080b4b0bc970a809d6f947f6fb2627dbcd67e92b402fb34cb701"
+    },
+    {
+      "path": "Development/VendorImport/creature_default_trainer.sql",
+      "bytes": 11164,
+      "sha256": "1464a890dc7129f6313c663cbb1815e27736f274b4c4c37c83640068ace8569b"
+    },
+    {
+      "path": "Development/VendorImport/creature_template.sql",
+      "bytes": 5423056,
+      "sha256": "0066e4fd35b809986dd325487515087f5a95f4ffe50ea03846c8d8bf5196870a"
+    },
+    {
+      "path": "Development/VendorImport/DungeonMap.dbc",
+      "bytes": 1781,
+      "sha256": "aa31db35a2266694d8318c410712a18540d86469e3d6134eb648a1d9694f21f5"
+    },
+    {
+      "path": "Development/VendorImport/DungeonMapChunk.dbc",
+      "bytes": 12461,
+      "sha256": "c9fda294ce565501518aa782957a5fe45d92147a79c34a5f29493194a8d318c3"
+    },
+    {
+      "path": "Development/VendorImport/FactionTemplate.dbc",
+      "bytes": 47117,
+      "sha256": "0e5aae3ec23aea267afcff265386c78719c17ada1cc443d010372fb0e3e63f8a"
+    },
+    {
+      "path": "Development/VendorImport/factiontemplate_dbc.sql",
+      "bytes": 35406,
+      "sha256": "36b786136e19ac44a46b047bc41e3490e4c9c2541e41e412ae696d55bb46e746"
+    },
+    {
+      "path": "Development/VendorImport/item_template.sql",
+      "bytes": 16159418,
+      "sha256": "bd4859be01946ca1521f7896f558f665e1e1d98890757a3df30e717b62768cc6"
+    },
+    {
+      "path": "Development/VendorImport/npc_trainer.sql",
+      "bytes": 151607,
+      "sha256": "a76950bfaa51d743e478e7ffc7d82a70117a3f0c81e336d814c717c34d664428"
+    },
+    {
+      "path": "Development/VendorImport/npc_vendor.sql",
+      "bytes": 965108,
+      "sha256": "75299694cb741ebc7b76f8f84c418236cc9d11b968ed028f9c6f49c9be0ebc80"
+    },
+    {
+      "path": "Development/VendorImport/SkillLineAbility.dbc",
+      "bytes": 572285,
+      "sha256": "4154b833d6a26b9b9ce53851d56cb594f0813c0936a72ec89f933cc69abe42c3"
+    },
+    {
+      "path": "Development/VendorImport/skilllineability_dbc.sql",
+      "bytes": 2383,
+      "sha256": "375a7591aee7df44dfda42048406a9b2e5ae3abb8beb99db14435f3643fef00c"
+    },
+    {
+      "path": "Development/VendorImport/Spell.dbc",
+      "bytes": 48967121,
+      "sha256": "d5cce1a83550dcfa9eb2f0251dbb11fd24c272534b2b1a9b230924a44d817ab3"
+    },
+    {
+      "path": "Development/VendorImport/spell_dbc.sql",
+      "bytes": 3180868,
+      "sha256": "4244b73996af464366d3ad857008b202f188e9c2247aea0931b25ba3109ef5f8"
+    },
+    {
+      "path": "Development/VendorImport/trainer.sql",
+      "bytes": 9847,
+      "sha256": "50cfa25ffb0e84e654edf1d090807782cc299542aff617d3fdbb59afd64fc04b"
+    },
+    {
+      "path": "Development/VendorImport/trainer_spell.sql",
+      "bytes": 227466,
+      "sha256": "18f3e7fcedcfc9bed4d47551d014c1b009dc359bb003e6415d3f59c66f5690b4"
+    },
+    {
+      "path": "Development/VendorImport/WorldMapArea.dbc",
+      "bytes": 6075,
+      "sha256": "90e1ec678c8226c76f4dd9f7904f05a4cb0a58c8b4d386719b24949bd55925bb"
+    },
+    {
+      "path": "Development/VendorImport/worldmaparea_dbc.sql",
+      "bytes": 2235,
+      "sha256": "e8ea5eac377689ba44edabc31b0182d4538f1dfd1779fa5611aa13fa59a19d23"
+    },
+    {
+      "path": "Development/__pycache__/ac_sql.cpython-314.pyc",
+      "bytes": 2793,
+      "sha256": "e3708b468b5e04ee0cae1f205805c623923c54f523fd7d87299822e24bc72be3"
+    },
+    {
+      "path": "Development/__pycache__/farm_terrain.cpython-314.pyc",
+      "bytes": 6273,
+      "sha256": "9744f30933943ac6b7411d16ba0dc30e73b0352e906dccfffa2a0fe8d3a8d0a7"
+    },
+    {
+      "path": "Development/__pycache__/import_farms.cpython-314.pyc",
+      "bytes": 22823,
+      "sha256": "5311648838665a1c8582f6f125f63a6b3033776b689d178ed9c851586b9683e4"
+    },
+    {
+      "path": "Development/__pycache__/import_professions.cpython-314.pyc",
+      "bytes": 8280,
+      "sha256": "65343c6d164313b00f6767227f16bef3073180c0eda977f4619f81de1005a1e2"
+    },
+    {
+      "path": "Development/__pycache__/import_recipe_books.cpython-314.pyc",
+      "bytes": 6554,
+      "sha256": "8ce55175062c73e816bbd3d0a0d7ccf710d90c3ee503e50fd0c711a60b20f478"
+    },
+    {
+      "path": "Development/__pycache__/import_vendors.cpython-314.pyc",
+      "bytes": 12244,
+      "sha256": "9f410161fb7d55fb00b1193aaba401c2875813b66a35c2406147d5f7d78ee461"
+    },
+    {
+      "path": "Development/__pycache__/run_tests.cpython-314.pyc",
+      "bytes": 14307,
+      "sha256": "20eb11a30b9f1752a3703f7ea3ffe03a8958f43992b64c375fd8243b7559c1db"
+    },
+    {
+      "path": "Development/__pycache__/verify_professions.cpython-314.pyc",
+      "bytes": 2149,
+      "sha256": "2c370fc7385ef5a98873d0727f75229a3ba5f7baea2a0949c0d5ac6727a5ef5d"
+    },
+    {
+      "path": "Development/__pycache__/verify_vendor_coordinates.cpython-314.pyc",
+      "bytes": 7244,
+      "sha256": "779fb44bec34e62cb57c5dcce23f37b87393489b1dc6e16defad8dccc012db23"
+    },
+    {
+      "path": "Development/External/FrameXML335/SecureTemplates.lua",
+      "bytes": 44500,
+      "sha256": "8582f8a16032d25c50873fc74c50fe58a08c265dc7bc162bfae171e3454ea8e4",
+      "source": "<external-local-fixture>/SecureTemplates.lua",
+      "purpose": "Original 3.3.5 secure dispatcher fixture; not included in the addon ZIP; native calls are mocked."
+    },
+    {
+      "path": "Development/External/FrameXML335/UIParent.lua",
+      "bytes": 108732,
+      "sha256": "a48687367d05ba9965bdd7a43bdecb92666c8ba74873bd7d9da08b205b34e177",
+      "source_url": "<external-local-fixture>/UIParent.lua",
+      "purpose": "Original 3.3.5 FrameXML offline UIPanel lifecycle regression; not bundled in runtime or Git."
+    },
+    {
+      "path": "Development/External/FrameXML335/Blizzard_AuctionUI.lua",
+      "bytes": 57753,
+      "sha256": "e97c4de049587d8f196f5d880540dc2e953358bd0da421d3ae1c89e6bdc87647",
+      "source_url": "<external-local-fixture>/Blizzard_AuctionUI.lua",
+      "purpose": "Original 3.3.5 FrameXML offline UIPanel lifecycle regression; not bundled in runtime or Git."
+    }
+  ]
+}

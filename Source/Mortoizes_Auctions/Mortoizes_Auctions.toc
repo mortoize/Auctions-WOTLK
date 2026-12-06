@@ -1,0 +1,66 @@
+## Interface: 30300
+## Title: |cff1784d1ElvUI|r |cffd7b56dMortoize's|r |cff76b8e7Auctions|r
+## Notes: Native ElvUI auction house, shopping, posting, market history and bounded ledger for WotLK 3.3.5a.
+## Author: Mortoize
+## Version: 0.2.2-RC3
+## X-Part-Of: ElvUI
+## Dependencies: ElvUI
+## OptionalDeps: ElvUI_CarboniteRevisited, Skillet, Bagnon_Forever
+## SavedVariables: MortoizesAuctionsDB
+Core.lua
+Locale.lua
+Storage.lua
+Market.lua
+OfferPage.lua
+Scan.lua
+FastScan.lua
+Trading.lua
+PostAll.lua
+Mail.lua
+AuctionHost.lua
+Browser.lua
+ProfessionData.lua
+Professions.lua
+GoalCatalog.lua
+ProfessionGoals.lua
+RoutePlanner.lua
+ProfessionLocale.lua
+FilterPresets.lua
+InventoryFilter.lua
+UIStyle.lua
+InputStyle.lua
+UIMovers.lua
+UI.lua
+Progress.lua
+BrowseUI.lua
+AppraiserUI.lua
+CommerceUI.lua
+GoalPicker.lua
+ProfessionUI.lua
+VendorData.lua
+CarboniteBridge.lua
+FarmNavigation.lua
+ProfessionGuide.lua
+RecipeBooks.lua
+Recipes.lua
+QueueMaterials.lua
+CraftQueue.lua
+WorkshopInventory.lua
+WorkshopAPI.lua
+RecipeDetails.lua
+ProfessionHost.lua
+RecipeUI.lua
+Workshop.lua
+QueueSupplies.lua
+ProfessionTrainer.lua
+SkilletBridge.lua
+DisenchantData.lua
+Disenchant.lua
+DisenchantUI.lua
+DisenchantLaunchers.lua
+Workspace.lua
+Launcher.lua
+LayoutOptions.lua
+Help.lua
+HelpOptions.lua
+Options.lua
