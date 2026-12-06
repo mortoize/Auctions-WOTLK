@@ -94,7 +94,13 @@
       "Development/test_public_runtime.py"
     ]
   ],
-  "ci_dependencies": [],
+  "ci_dependencies": [
+    {
+      "repository": "mortoize/CarboniteRevisited-WOTLK",
+      "directory": "ElvUI_CarboniteRevisited",
+      "commit": "7b8c314eecd5d295742bef368d60c730dbec1310"
+    }
+  ],
   "dependency_addons": [
     "ElvUI_CarboniteRevisited"
   ],
