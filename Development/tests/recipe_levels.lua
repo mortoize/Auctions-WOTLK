@@ -1,5 +1,5 @@
 local A=MortoizesAuctions
-INIT();drain();A.db.settings.language=LANGUAGE
+INIT();drain();MortoizeLocale_Mortoizes_Auctions=LANGUAGE
 local checks=0
 local function eq(value,expected,context)
  assert(value==expected,context..': '..tostring(value)..' / '..tostring(expected))

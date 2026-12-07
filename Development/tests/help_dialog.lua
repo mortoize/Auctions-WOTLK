@@ -24,7 +24,7 @@ local cfg=A:DEConfig();cfg.rules={}
 local rules=read({'mortoizesAuctions','disenchant'})
 check(#rules>100,'Native EC rule page stays readable after deleting the last rule')
 for _,language in ipairs({'enUS','huHU'}) do
- A.db.settings.language=language;A:InsertOptions()
+ MortoizeLocale_Mortoizes_Auctions=language;A:InsertOptions()
  check(#read({'mortoizesAuctions','layout'})>250,'Native EC layout page renders gesture and attachment guidance')
 end
 return checks

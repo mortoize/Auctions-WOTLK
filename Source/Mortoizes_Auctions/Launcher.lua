@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_Auctions_DocumentationLocale"];return L and L:Source(value)or value end
 local A=MortoizesAuctions
 local gestures={
  {'LeftButton',nil,'Recipe browser','Receptböngésző','recipes'},
@@ -26,7 +27,7 @@ function A:LauncherClick(button)
  end end
 end
 function A:LauncherTooltip(button)
- GameTooltip:SetOwner(button,'ANCHOR_LEFT');GameTooltip:SetText("|cff76b8e7Mortoize's|r |cffd7b56dAuctions|r · v"..(self.version or ''),215/255,181/255,109/255)
+ GameTooltip:SetOwner(button,'ANCHOR_LEFT');GameTooltip:SetText(__m("|cff76b8e7Mortoize's|r |cffd7b56dAuctions|r · v")..(self.version or ''),215/255,181/255,109/255)
  local names={LeftButton=self:L('Left click','Bal kattintás'),RightButton=self:L('Right click','Jobb kattintás'),MiddleButton=self:L('Middle click','Középső kattintás')}
  for _,row in ipairs(gestures) do GameTooltip:AddLine((row[2] and row[2]..' + ' or '')..names[row[1]]..' · '..self:L(row[3],row[4]),.85,.85,.85) end
  GameTooltip:AddLine(self:LauncherDocked() and self:L('The button dock owns its position.','A helyzetét a gombgyűjtő kezeli.') or self:L('Position: ElvUI movers or drag.','Pozíció: ElvUI mozgató vagy húzás.'),118/255,184/255,231/255)

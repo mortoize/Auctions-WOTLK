@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_Auctions_DocumentationLocale"];return L and L:Source(value)or value end
 local A=MortoizesAuctions
 local W=A.BrowseWidgets
 function A:WorkshopRoute(name,id)
@@ -99,7 +100,7 @@ function A:RenderWorkshop(f)
    if r then b:SetText(r.hint..'  •  '..r.name);b:Show() else b:Hide() end
   elseif entry then
    local recipe=self:RecipeByID(entry.id)
-   b.index=index;b:SetText((p.selected==index and '> ' or '')..entry.count..' × '..(recipe and recipe.name or '#'..entry.id));b:Show()
+   b.index=index;b:SetText((p.selected==index and '> ' or '')..entry.count..__m(' × ')..(recipe and recipe.name or '#'..entry.id));b:Show()
   else b:Hide() end
  end
  p.summary:SetText(s and ((s.mode=='goal' and self:L('Skill goal','Skillcél') or self:L('Queue','Gyártósor'))..' • '..self:CraftStateText(s.status)) or self:L('Queued recipes','Sorba tett receptek')..' • '..#q)

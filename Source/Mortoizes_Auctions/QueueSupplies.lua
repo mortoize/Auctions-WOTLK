@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_Auctions_DocumentationLocale"];return L and L:Source(value)or value end
 local A=MortoizesAuctions
 local W=A.BrowseWidgets
 local driver=CreateFrame('Frame')
@@ -166,7 +167,7 @@ function A:RenderQueueSupplies()
  for i,b in ipairs(f.rows) do
   local r=rows[f.offset+i];b.row=r
   if r then
-   b:SetText(r.owner:match('/(.+)$')..'   '..r.name..'    ×'..r.missing..'   ('..r.bank..' / '..r.incoming..')');b:Show()
+   b:SetText(r.owner:match('/(.+)$')..'   '..r.name..__m('    ×')..r.missing..'   ('..r.bank..' / '..r.incoming..')');b:Show()
   else b:Hide() end
  end
  f.status:SetText(f.message or (incomplete and self:L('Open the profession to refresh missing recipes.','Nyisd meg a szakmát a hiányzó receptek frissítéséhez.') or #rows==0 and self:L('All queued materials are in bags.','A sor minden anyaga a táskában van.') or ''))

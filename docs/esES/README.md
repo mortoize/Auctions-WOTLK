@@ -1,6 +1,6 @@
 # Mortoizes_Auctions — Español (España)
 
-> Documentación de la versión de desarrollo local `0.2.3-RC3`. El instalador publicado sigue siendo `0.2.2-RC3`; las nuevas funciones de idioma y ayuda descritas aquí aún no están incluidas en esa descarga.
+> Documentación de la versión `0.2.3-RC4` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Comenzar](start.md)

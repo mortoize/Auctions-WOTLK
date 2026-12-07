@@ -44,7 +44,7 @@ WorldMapFrame=CreateFrame('Frame');WorldMapDetailFrame=CreateFrame('Frame',nil,W
 ShowUIPanel=function(frame) frame:Show() end
 A:ShowVendorMap(vendors[1].vendor);eq(map,vendors[1].vendor.map);ok(A.guideMapPin:IsShown());map=30;A:UpdateVendorPin();ok(not A.guideMapPin:IsShown(),'pin hidden on unrelated map')
 for _,language in ipairs({'huHU','enUS'}) do
- A.db.settings.language=language
+ MortoizeLocale_Mortoizes_Auctions=language
  eq(A:TextToken('partial'),language=='huHU' and 'Részleges' or 'Partial')
  eq(A:ProfessionText('Cooking halas'),language=='huHU' and 'Cooking halas' or 'Cooking — fishing route')
  eq(A:CategoryLabel('Weapon'),'Weapon')

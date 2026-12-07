@@ -1,4 +1,4 @@
-INIT();drain();local A=MortoizesAuctions;A.db.settings.language=LANGUAGE or 'huHU'
+INIT();drain();local A=MortoizesAuctions;MortoizeLocale_Mortoizes_Auctions=LANGUAGE or 'huHU'
 MOCK_FRAME.RegisterForClicks=function() end
 RegisterStateDriver=function() end
 GetNumSkillLines=function() return 1 end

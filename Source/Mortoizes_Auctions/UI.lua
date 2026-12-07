@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_Auctions_DocumentationLocale"];return L and L:Source(value)or value end
 local A=MortoizesAuctions
 local E=ElvUI[1]
 local S=E:GetModule('Skins')
@@ -126,7 +127,7 @@ function A:FillTable(t,rows,format)
    r.bg:SetTexture(color[1],color[2],color[3],selected and 0.25 or (i%2==0 and 0.035 or 0.015))
   else r:Hide() end
  end
- t.page:SetText(string.format('%d–%d / %d',math.min(t.offset+1,#rows),math.min(t.offset+#t.rows,#rows),#rows))
+ t.page:SetText(string.format(__m('%d–%d / %d'),math.min(t.offset+1,#rows),math.min(t.offset+#t.rows,#rows),#rows))
 end
 function A:CreateWindow()
  local f=CreateFrame('Frame','MortoizesAuctionsWindow',self.auctionHost); self.window=f; f:SetFrameLevel(self.auctionHost:GetFrameLevel()+10)
@@ -228,7 +229,7 @@ function A:BuildLedger()
  p.summary=text(p,'',7,-369,826); p.summary:SetHeight(110)
 end
 function A:BuildLists()
- local p=self.panels.Lists; p.name=edit(p,self:L('List name','Lista neve'),7,0,258,'Default')
+ local p=self.panels.Lists; p.name=edit(p,self:L('List name','Lista neve'),7,0,258,__m('Default'))
  p.itemEditor=CreateFrame('Frame',nil,p);p.itemEditor:SetAllPoints(p)
  p.item=edit(p.itemEditor,self:L('Item link or ID','Tárgylink vagy ID'),7,-49,249); p.qty=edit(p.itemEditor,self:L('Wanted','Kért db'),267,-49,86,'1'); p.cap=edit(p.itemEditor,self:L('Unit cap (g)','Darabár plafon (g)'),370,-49,129,'0'); p.scope=self:Choice(p.itemEditor,self:L('Stock scope','Készlet hatóköre'),516,-47,155,{{'bags',self:L('Bags','Táskák')},{'bank',self:L('Bags + bank','Táskák + bank')},{'all',self:L('All characters','Összes karakter')}},'bags')
  A:BindGoldInput(p.cap)
@@ -336,7 +337,7 @@ end
 function A:Render()
  if not self.window then return end
  self:RenderScanProgress();self:RenderActionButtons()
- self.window.status:SetText((self.ah and '|cff80ff80AH|r ' or '|cffffcc00Offline|r ')..(self.status or '')..(self.trade and (' | '..self.trade.kind..' pending') or ''))
+ self.window.status:SetText((self.ah and __m('|cff80ff80AH|r ') or __m('|cffffcc00Offline|r '))..(self.status or '')..(self.trade and (' | '..self.trade.kind..__m(' pending')) or ''))
  local p=self.panels[self.view]; if not p then return end
  if self.view=='Professions' then
   self:RenderProfessions()

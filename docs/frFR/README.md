@@ -1,6 +1,6 @@
 # Mortoizes_Auctions — Français
 
-> Documentation de la version de développement locale `0.2.3-RC3`. Le programme publié reste `0.2.2-RC3` ; les nouvelles fonctions de langue et d’aide décrites ici ne sont pas encore incluses dans ce téléchargement.
+> Documentation de la version `0.2.3-RC4` (préversion RC).
 
 - [Installation et mises à jour](installation.md)
 - [Commencer](start.md)

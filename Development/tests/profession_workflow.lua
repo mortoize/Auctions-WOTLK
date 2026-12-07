@@ -30,15 +30,16 @@ ok(A:QuoteMaterials({{key='202',quantity=1,source='vendor',auctionAllowed=true}}
 readyPage(); drain(); ok(quoted and quoted.cost==90,'explicit vendor opt-in reaches planner')
 eq(A:CategoryLabel('Weapon'),'Weapon'); eq(A:CategoryLabel('Plate'),'Plate')
 for _,language in ipairs({'huHU','enUS'}) do
- A.db.settings.language=language; A:InsertOptions()
+ MortoizeLocale_Mortoizes_Auctions=language; A:InsertOptions()
  local guide=ElvUI[1].Options.args.mortoizesAuctions.args.help
- eq(guide.childGroups,'tree');eq(#A:HelpSections(),10,'existing help topics plus disenchant')
- for id,section in pairs(guide.args) do if section.type=='group' and id~='noResults' then
-  local content='';for _,entry in pairs(section.args) do if entry.type=='description' then content=content..entry.name() end end
+ eq(guide.childGroups,'tree');eq(#A.DocumentationLocale:Pages(),12,'full guide includes installation and language chapters')
+ for _,id in ipairs(A.DocumentationLocale.guide.order) do
+  local content=guide.args[id].args.guide.args.content.name()
+  eq(content,A.DocumentationLocale:HelpText(id),'each EC leaf retains the full manual')
   ok(#content>500,'guide topics contain usable instructions')
- end end
+ end
 end
-A.db.settings.language='huHU'; A.db.settings.professionFarm=true
+MortoizeLocale_Mortoizes_Auctions='huHU'; A.db.settings.professionFarm=true
 p.materials={}; for id=301,303 do p.materials[#p.materials+1]={key=tostring(id),name='Material'..id,quantity=2,source='ah_farm',scope='bags'} end
 p.acquired={}; p.baseHave={}; p.quote=nil; p.quoteProgress=nil
 LIST={}; TOTAL=0; p.quoteButton.scripts.OnClick(); readyPage(); drain()

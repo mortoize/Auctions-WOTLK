@@ -83,7 +83,7 @@ p.preset.scripts.OnClick(); A.choiceMenu.rows[4].scripts.OnClick()
 eq(p.preset.value,'PROTWAR'); eq(p.statSection,'preset'); ok(p.presetStatsPage:IsShown()); ok(not p.customStatsPage:IsShown())
 eq(p.statRows[1].stat.value,'ITEM_MOD_STAMINA_SHORT','custom stat preserved'); eq(p.statRows[1].amount:GetText(),'20')
 for _,language in ipairs({'huHU','enUS'}) do
- A.db.settings.language=language
+ MortoizeLocale_Mortoizes_Auctions=language
  for _,profile in ipairs(A.filterPresets) do
   ok(#profile.stats<=#p.presetStatLabels,'entire preset fits visible cells')
   p.preset:SetValue(profile.id); A:ShowStatSection('preset')
@@ -127,7 +127,7 @@ gun.usable=true; sword.requiredLevel=81; eq(A:MatchesBrowse(gun,{usable=true},sw
 p.usable:SetChecked(true); p.serverMin:SetText('80')
 local search=A:ReadBrowseForm(); eq(search.query.usable,true); eq(search.filter.usable,true); eq(search.filter.reqMin,80)
 eq(p.min,p.serverMin,'only one min character-level control'); eq(p.max,p.serverMax,'only one max character-level control')
-A.db.settings.language='huHU'
+MortoizeLocale_Mortoizes_Auctions='huHU'
 for _,entry in ipairs(p.statRows[1].stat:Entries()) do
  for _,stat in ipairs(A.statChoices) do if entry[1]==stat[1] then eq(entry[2],stat[2],'stat dropdown stays English') end end
 end

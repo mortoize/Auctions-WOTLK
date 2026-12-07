@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_Auctions_DocumentationLocale"];return L and L:Source(value)or value end
 local A=MortoizesAuctions
 local W=A.BrowseWidgets
 function A:GuideStep(route,skill)
@@ -236,7 +237,7 @@ function A:RenderProfessionGuide()
  end
  f.nameHeader:SetText(recipes and self:L('Recipe','Recept') or self:L('Material','Alapanyag'))
  f.stockHeader:SetText(recipes and self:L('Source','Beszerzés') or self:L('In bags / needed','Táskában / kell'))
- f.missingHeader:SetText(recipes and 'Skill' or self:L('Missing','Hiányzik'))
+ f.missingHeader:SetText(recipes and __m('Skill') or self:L('Missing','Hiányzik'))
  f.offset=math.min(f.offset or 0,math.max(0,#f.listRows-6));f.scrollSync=true;f.scroll:SetMinMaxValues(0,math.max(0,#f.listRows-6));f.scroll:SetValue(f.offset);f.scrollSync=false
  for i,row in ipairs(f.rows) do local r=f.listRows[f.offset+i];row.data=r;if r then row:SetText('');row.nameText:SetText(r.name);row.stockText:SetText(r.recipe and (r.known and self:L('Learned','Megtanulva') or (not r.goal and r.finish<=skill and self:L('Step completed','Lépés teljesítve') or self:GuideRecipeSourceLabel(r.spell))) or r.have..' / '..r.quantity);row.missingText:SetText(r.recipe and ((r.start or '?')..'–'..(r.finish or '?')) or math.max(0,r.quantity-r.have));row:Show() else row:Hide() end end
  if f.selected or f.selectedSpell then self:RefreshGuideVendors() end
@@ -261,5 +262,5 @@ function A:RenderGuideVendor()
   f.mapButton:Disable();return
  end
  if not row then f.vendorText:SetText(f.selectedRecipe and self:ProfessionText(f.selectedRecipe.detail or '')~='' and self:ProfessionText(f.selectedRecipe.detail) or self:L('No verified mapped source. Check the route notes for research, drops or other requirements.','Nincs ellenőrzött térképi forrás. A research, drop és egyéb feltételek az útvonal megjegyzéseiben szerepelhetnek.'));f.mapButton:Disable();return end
- local v=row.vendor;f.mapButton:Enable(); if row.source then f.vendorTitle:SetText((f.selectedRecipe and f.selectedRecipe.name or self:L('Recipe sources','Receptforrások'))..' • '..(row.source.kind=='trainer' and (row.source.learnedWithProfession and self:L('Learned with profession','A szakmával együtt tanulható') or self:L('Trainer','Oktató')) or self:L('Recipe vendor','Receptkereskedő'))) end;f.vendorText:SetText(string.format('%s • %s (%.1f, %.1f)\n%d / %d • %s%s',v.name,v.zone,v.x*100,v.y*100,(f.vendorOffset or 0)+1,#f.vendors,row.distance and self:L('Current zone','Aktuális zóna') or self:L('Other location','Másik helyszín'),((v.items[tonumber(f.selected)] or (row.source and v.items[row.source.item]) or 0)>0) and self:L(' • Limited stock',' • Korlátozott készlet') or '')..(v.exchanges and v.exchanges[tonumber(f.selected) or (row.source and row.source.item)] and self:L(' • Exchange cost',' • Csereanyag / fizetőeszköz szükséges') or ''))
+ local v=row.vendor;f.mapButton:Enable(); if row.source then f.vendorTitle:SetText((f.selectedRecipe and f.selectedRecipe.name or self:L('Recipe sources','Receptforrások'))..' • '..(row.source.kind=='trainer' and (row.source.learnedWithProfession and self:L('Learned with profession','A szakmával együtt tanulható') or self:L('Trainer','Oktató')) or self:L('Recipe vendor','Receptkereskedő'))) end;f.vendorText:SetText(string.format(__m('%s • %s (%.1f, %.1f)\n%d / %d • %s%s'),v.name,v.zone,v.x*100,v.y*100,(f.vendorOffset or 0)+1,#f.vendors,row.distance and self:L('Current zone','Aktuális zóna') or self:L('Other location','Másik helyszín'),((v.items[tonumber(f.selected)] or (row.source and v.items[row.source.item]) or 0)>0) and self:L(' • Limited stock',' • Korlátozott készlet') or '')..(v.exchanges and v.exchanges[tonumber(f.selected) or (row.source and row.source.item)] and self:L(' • Exchange cost',' • Csereanyag / fizetőeszköz szükséges') or ''))
 end

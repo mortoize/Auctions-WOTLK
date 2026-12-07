@@ -59,7 +59,7 @@ local summaryCount=0; for _,s in pairs(A.db.summaries) do summaryCount=summaryCo
 A:Maintain(); drain(); local c=0; for _,s in pairs(A.db.summaries) do c=c+s.count end; eq(c,before,'archive idempotent')
 ok(A:SaveList('Materials',{{key='1',quantity=20,cap=100,scope='bags'}})); eq(#A.db.lists.Materials,1)
 for _,v in ipairs({'Buy','Sell','Owned','Market','Ledger','Lists','Data','Help'}) do A:ShowWindow(v); A:Render(); drain(); A:Render() end
-eq(#A.panels.Buy.table.rows,11,'pooled rows'); ok(ElvUI[1].Options.args.mortoizesAuctions.args.help.args.start,'EC help');ok(A:HelpText():find('MORTOIZE'),'HU help'); A.db.settings.language='enUS'; ok(A:HelpText():find('USER GUIDE'),'EN help')
+eq(#A.panels.Buy.table.rows,11,'pooled rows'); ok(ElvUI[1].Options.args.mortoizesAuctions.args.help.args.start,'EC help');ok(A:HelpText():find('MORTOIZE'),'HU help'); MortoizeLocale_Mortoizes_Auctions='enUS'; ok(A:HelpText():find('USER GUIDE'),'EN help')
 local frameCount=#FRAMES; for i=1,10 do A:ShowWindow('Buy'); A:Render() end; eq(#FRAMES,frameCount,'no frame churn')
 COMBAT=true; A:ShowWindow(); ok(A.wantWindow); COMBAT=false; A:Event('PLAYER_REGEN_ENABLED'); eq(A.wantWindow,nil)
 A.window:Hide(); A.dirty=false; A:Tick(.1); eq(A.driver:IsShown(),false,'idle driver sleeps')

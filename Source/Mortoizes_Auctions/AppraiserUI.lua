@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_Auctions_DocumentationLocale"];return L and L:Source(value)or value end
 local A=MortoizesAuctions
 local W=A.BrowseWidgets
 local label,btn,edit,check,box=W.label,W.button,W.edit,W.check,W.box
@@ -284,7 +285,7 @@ function A:RenderSell()
  local quantity=p.all:GetChecked() and available or (stack and stacks and stack*stacks)
  if self.sell and not self.scan and not self.trade and not self.procurement and stack and stacks and bid and bid>0 and bid<=2000000000 and buy and buy<=2000000000 and (buy==0 or buy>=bid)
   and available and quantity and quantity>0 and stack<=maxStack and available>=quantity then p.postButton:Enable() else p.postButton:Disable() end
- p.postButton:SetText(self.sell and stack and stacks and (self:L('Post','Feladás')..' ('..(p.all:GetChecked() and ((quantity or '?')..self:L(' items',' db')) or (stacks..' × '..stack))..')') or self:L('Post auctions','Feladás'))
+ p.postButton:SetText(self.sell and stack and stacks and (self:L('Post','Feladás')..' ('..(p.all:GetChecked() and ((quantity or '?')..self:L(' items',' db')) or (stacks..__m(' × ')..stack))..')') or self:L('Post auctions','Feladás'))
  self:FillTable(p.bags,rows,function(r) return {r.link,r.count} end)
  p.table.headers={self:L('Seller','Eladó'),self:L('Qty','Db'),self:L('Unit price','Darabár'),self:L('Stack price','Stackár'),self:L('Next bid','Következő licit'),self:L('Time band','Idősáv')}
  for _,r in ipairs(p.competition) do r.nextBid=math.max(r.minBid,r.bid+(r.bid>0 and r.increment or 0)) end

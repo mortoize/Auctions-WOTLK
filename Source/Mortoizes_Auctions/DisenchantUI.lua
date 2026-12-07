@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_Auctions_DocumentationLocale"];return L and L:Source(value)or value end
 local A=MortoizesAuctions
 local E=ElvUI[1]
 local W=A.BrowseWidgets
@@ -60,7 +61,7 @@ function A:RenderDisenchant()
   local row=state.rows[f.offset+i];button.row=row
   if row then
    button.name:SetText(self:DisplayItem(row))
-   button.detail:SetText((row.bank and text('Bank','Bank') or text('Bags','Táska'))..' | ilvl '..(row.level or '?')..' | '..(row.reason or row.rule or ''))
+   button.detail:SetText((row.bank and text('Bank','Bank') or text('Bags','Táska'))..__m(' | ilvl ')..(row.level or '?')..' | '..(row.reason or row.rule or ''))
    self:UISelection(button,selected==row);button:Show()
   else button:Hide() end
  end

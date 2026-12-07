@@ -82,8 +82,9 @@ local translations={
 ['Zul’Drak mobokból farmolható a manual. A dropot 390+ skilltől keresd, a craft 400-tól elérhető.']='Farm the manual from Zul’Drak mobs at skill 390+. Crafting is available from 400.',
 }
 function A:ProfessionText(text)
- if self.db.settings.language=='huHU' then return text end
- if translations[text] then return translations[text] end
+ local locale=self.DocumentationLocale
+ if (locale and locale:Language()or self.db.settings.language)=='huHU' then return text end
+ if translations[text] then return locale and locale:Source(translations[text])or translations[text] end
  local range=text:match('^(%d+–%d+)%-')
  if range and text:find('beast fokozatosan',1,true) then return 'Progress through level '..range..' beasts' end
  return text

@@ -1,6 +1,6 @@
 # Mortoizes_Auctions — Deutsch
 
-> Dokumentation des lokalen Entwicklungskandidaten `0.2.3-RC3`. Das veröffentlichte Installationspaket bleibt `0.2.2-RC3`; die hier beschriebenen neuen Sprach- und Hilfefunktionen sind darin noch nicht enthalten.
+> Dokumentation für Version `0.2.3-RC4` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Angefangen haben](start.md)

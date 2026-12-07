@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["Mortoizes_Auctions_DocumentationLocale"];return L and L:Source(value)or value end
 local A=MortoizesAuctions
 local E=ElvUI[1]
 local function sortedKeys(t) local keys=A:Keys(t);table.sort(keys);return keys end
@@ -127,7 +128,7 @@ function A:RenderRecipePicker()
    button.nameText:SetText((reagent.name or (GetItemInfo and GetItemInfo(reagent.link)) or '?')..(extra~='' and (' '..extra) or ''))
    local mapped=carbonite and self:HasFarmSites(self:Key(reagent.link))
    button.nameText:SetTextColor(mapped and .45 or .9,mapped and 1 or .9,mapped and .65 or .9)
-   button.amount:SetText((have>=need and '|cff66dd88' or '|cffffc066')..have..' / '..need..'|r');button:Show()
+   button.amount:SetText((have>=need and __m('|cff66dd88') or __m('|cffffc066'))..have..' / '..need..__m('|r'));button:Show()
   else button:Hide() end
  end
  if ready then f.import:Enable() else f.import:Disable() end

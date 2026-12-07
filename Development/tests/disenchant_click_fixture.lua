@@ -1,4 +1,4 @@
-INIT();drain();local A=MortoizesAuctions;A.db.settings.language='enUS'
+INIT();drain();local A=MortoizesAuctions;MortoizeLocale_Mortoizes_Auctions='enUS'
 MOCK_FRAME.RegisterForClicks=function() end
 function MOCK_FRAME:GetAttribute(prefix,name,suffix)
  return self.attributes and self.attributes[name or prefix]

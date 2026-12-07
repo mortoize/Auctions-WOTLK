@@ -26,7 +26,7 @@ function CloseTradeSkill()
  closed=closed+1;NATIVE_PROFESSION='UNKNOWN';event('TRADE_SKILL_CLOSE')
 end
 NATIVE_PROFESSION='UNKNOWN'
-INIT();drain();A.db.settings.language=TEST_LANGUAGE or 'huHU';A:InsertOptions()
+INIT();drain();MortoizeLocale_Mortoizes_Auctions=TEST_LANGUAGE or 'huHU';A:InsertOptions()
 local function makeHost(name)
  local f=CreateFrame('Frame',name,UIParent);f:Hide()
  f:SetScript('OnHide',function() if NATIVE_PROFESSION~='UNKNOWN' then CloseTradeSkill() end end)

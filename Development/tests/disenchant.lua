@@ -1,5 +1,5 @@
 local A=MortoizesAuctions
-INIT();drain();A.db.settings.language='enUS'
+INIT();drain();MortoizeLocale_Mortoizes_Auctions='enUS'
 local checks=0
 local function check(v,label) assert(v,label);checks=checks+1 end
 local proto=getmetatable(UIParent).__index

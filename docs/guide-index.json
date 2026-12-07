@@ -1,0 +1,53 @@
+{
+  "addon": "Mortoizes_Auctions",
+  "locales": [
+    "enUS",
+    "huHU",
+    "deDE",
+    "frFR",
+    "esES",
+    "esMX",
+    "ruRU",
+    "koKR",
+    "zhCN",
+    "zhTW"
+  ],
+  "chapters": [
+    {
+      "id": "installation"
+    },
+    {
+      "id": "start"
+    },
+    {
+      "id": "search"
+    },
+    {
+      "id": "buy"
+    },
+    {
+      "id": "professions"
+    },
+    {
+      "id": "sell"
+    },
+    {
+      "id": "scan"
+    },
+    {
+      "id": "data"
+    },
+    {
+      "id": "trouble"
+    },
+    {
+      "id": "skillet"
+    },
+    {
+      "id": "disenchant"
+    },
+    {
+      "id": "localization"
+    }
+  ]
+}

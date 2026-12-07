@@ -4,7 +4,7 @@ Existing source headers, author credits, license texts and provenance documents 
 
 ## Existing license files
 
-- [Mortoizes_Auctions/THIRD_PARTY_AZEROTHCORE_LICENSE.txt](Source/Mortoizes_Auctions/THIRD_PARTY_AZEROTHCORE_LICENSE.txt)
+- [Mortoizes_Auctions/THIRD_PARTY_AZEROTHCORE_LICENSE.txt](https://github.com/mortoize/Auctions-WOTLK/blob/main/Source/Mortoizes_Auctions/THIRD_PARTY_AZEROTHCORE_LICENSE.txt)
 
 Retain these notices and any file-specific attribution when redistributing the corresponding source or assets.
 
@@ -17,4 +17,4 @@ The beta53 `DisenchantData.lua` contains generated item eligibility and loot met
 The root MIT grant covers original Mortoize work only. Existing component headers, author credits and supplied license texts remain authoritative for their files. Separate runtime dependencies are not claimed as Mortoize code.
 
 Component notice files:
-- [Source/Mortoizes_Auctions/THIRD_PARTY_AZEROTHCORE_LICENSE.txt](Source/Mortoizes_Auctions/THIRD_PARTY_AZEROTHCORE_LICENSE.txt)
+- [Source/Mortoizes_Auctions/THIRD_PARTY_AZEROTHCORE_LICENSE.txt](https://github.com/mortoize/Auctions-WOTLK/blob/main/Source/Mortoizes_Auctions/THIRD_PARTY_AZEROTHCORE_LICENSE.txt)

@@ -1,5 +1,5 @@
 local A=MortoizesAuctions
-INIT(); drain(); A.db.settings.language=LANGUAGE; AuctionFrame:Show(); A:Event('AUCTION_HOUSE_SHOW'); drain()
+INIT(); drain(); MortoizeLocale_Mortoizes_Auctions=LANGUAGE; AuctionFrame:Show(); A:Event('AUCTION_HOUSE_SHOW'); drain()
 local n=0
 local function eq(a,b,m) assert(a==b,(m or '')..' expected '..tostring(b)..' got '..tostring(a)); n=n+1 end
 local p=A.panels.Buy
@@ -25,6 +25,6 @@ eq(owned.headerCells[4]:GetText(),A:L('Current bid','Aktuális licit'))
 eq(owned.headerCells[5]:GetText(),A:L('Buyout price','Kivásárlási ár'))
 eq(sell.packing:Entries()[2][2],A:L('Singles','Darabonként'))
 local reloads=0; ReloadUI=function() reloads=reloads+1 end
-A.scan={}; A:SetLanguage(LANGUAGE=='huHU' and 'enUS' or 'huHU'); eq(reloads,0,'no reload during scan'); eq(A.db.settings.language,LANGUAGE)
-A.scan=nil; A:SetLanguage(LANGUAGE=='huHU' and 'enUS' or 'huHU'); eq(reloads,1); eq(A.db.settings.language,LANGUAGE=='huHU' and 'enUS' or 'huHU')
+A.scan={}; A:SetLanguage(LANGUAGE=='huHU' and 'enUS' or 'huHU'); eq(reloads,0,'no reload during scan'); eq(A.DocumentationLocale:Selection(),LANGUAGE)
+A.scan=nil; A:SetLanguage(LANGUAGE=='huHU' and 'enUS' or 'huHU'); eq(reloads,1); eq(A.DocumentationLocale:Selection(),LANGUAGE=='huHU' and 'enUS' or 'huHU')
 return n

@@ -26,6 +26,6 @@ ok(A:CraftCostForItem('300').recipe.id==2,'lowest fully priced learned recipe se
 ok(not A:CraftCostForItem('999') and not A:CraftCostForItem('300:variant'),'unknown recipe and variants not fabricated')
 local lines={};local tip={AddLine=function(_,text) lines[#lines+1]=text end}
 A:AddCraftCostTooltip(tip,'300');ok(#lines==6 and lines[2]:find('Alapanyag',1,true),'Hungarian tooltip contains cost and caveats')
-A.db.settings.language='enUS';lines={};A:AddCraftCostTooltip(tip,'300');ok(lines[2]:find('Materials',1,true),'English cost tooltip')
+MortoizeLocale_Mortoizes_Auctions='enUS';lines={};A:AddCraftCostTooltip(tip,'300');ok(lines[2]:find('Materials',1,true),'English cost tooltip')
 recipe.outputs={};ok(not A:RecipeCost(recipe),'enchant without item output excluded')
 return n
