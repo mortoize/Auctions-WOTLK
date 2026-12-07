@@ -1,0 +1,9 @@
+# Profesiones, artesanía y suministros
+
+Abra su propia profesión para poblar el taller de Auctions. Conserva el ciclo de vida profesional nativo y utiliza un perfil de ElvUI para su posición. Haga clic en el martillo compartido para abrir el catálogo de caché con la profesión cerrada. El botón de cadena fija o separa el navegador junto a un AH abierto. Las profesiones vinculadas siguen siendo puntos de vista únicos. Búsqueda, agrupación, clasificación, notas y producto/reagent los detalles usan las recetas aprendidas capturadas.
+
+Elige una receta y cuenta de artesanía, luego añádala a la cola manual. Cree y cree todo el uso de la cantidad disponible; Busque todas las reservas una vez. Haga clic en un reactivo artesanal para seguir su receta y utilizar Volver a restaurar la selección y búsqueda previas. Haga clic con el botón derecho para la navegación de granja Carbonita; Ctrl-click abre sus datos de notas y stock.
+
+Artesanía a objetivo sigue la habilidad local de carácter o el objetivo de aprendizaje de recetas. La cola resuelve índices de recetas nativas en vivo, utiliza alternativas aprendidas elegibles y maneja componentes intermedios. Un elenco nativo, interrupción o receta/skill cambio determina la continuación. Un encantamiento que necesita un objetivo todavía requiere su elección de destino. La pausa detiene más trabajo en cola.
+
+Los materiales de cola a la lista de compras conectan la demanda artesanal a las adquisiciones AH. Suministros o compras /mauc muestran escasez; Obtener de banco y Comprar del comerciante llenar las bolsas del personaje actual con cambios confirmados en el inventario. Compra de mercader automático es opcional y restringido a stock ilimitado solo en oro. El guía localiza a los entrenadores, vendedores y la agricultura a través de Carbonito. Aprende recetas de entrenador en el entrenador; los libros de recetas intercambiables y la guía de proveedores BoP se manejan por separado.

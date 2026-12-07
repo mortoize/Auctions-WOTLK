@@ -1,0 +1,11 @@
+# Disenchant and rule editor
+
+Open Disenchant with Middle click or Shift+Left on the shared minimap hammer, the optional ElvUI bag-header button, /mauc disenchant, or the Enchanting workshop's Disenchant button. With extension actions, use Actions -> Disenchant. Toggle the optional bag button under Disenchant in EC. Shared minimap visibility is independent under Launcher and windows. Enable helper can be changed directly in the window. The list only contains technically disenchantable items that currently meet your rules and protections; materials, gems, unknown eligibility and insufficient-skill items do not fill the list.
+
+Rules opens ElvUI -> Mortoize's Auctions -> Disenchant. Select a rule to edit its name, enabled state, priority, green/blue/purple qualities, item-level range, weapon/armor type, binding, bag/bank source and keep quantity. Higher priority wins. Explicit allow entries do not override technical eligibility, the never list, equipment-set protection or crafting reservations.
+
+Delete rule is beside the rule selector. Confirm to delete the selected rule, including the last one. With no rules, nothing is selected for destruction. Enter a New rule name to start another disabled rule and configure it before enabling it. The never list is separate and survives rule deletion. Rules belong to the current character.
+
+Select a bag item and click Disenchant selected item. The secure action is prepared before the click and the exact native slot is checked again immediately. One click starts one item. After successful cast and loot completion, the next eligible bag item is selected and prepared automatically; it is not cast until your next click. Changing stock, rules, cursor, combat or active crafting can block the action with a visible status.
+
+Prepare from bank moves one verified candidate from your open personal bank into bags through the same confirmed transfer controller used by crafting supplies. It never targets a spell directly at bank stock. Expected materials and value use pinned reference loot data and cached material prices: they are estimates, not guaranteed realm loot. Automatic loot only collects the helper's observed, confirmed material results.

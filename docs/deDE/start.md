@@ -1,0 +1,15 @@
+# Angefangen haben
+
+Öffnen Sie einen Auktionator, um das Auktionsfenster zu nutzen. Die Registerkarten Kaufen, Verkaufen, Meine Auktionen, Markt, Listen, Berufe, Ledger und Daten teilen die gleichen gespeicherten Einstellungen und Preishistorie. Das Addon zielt auf das ursprüngliche WotLK 3.3.5a ab und erfordert ElvUI.
+
+Der einzelne gold-blaue Hammer auf der Minimap öffnet Rezepte mit Linksklick, den Berufsführer mit Rechtsklick und Disenchant mit Mittelklick oder Shift+Left. Ctrl+Left öffnet Hilfe; Alt+Left öffnet Launcher und Fenster in EC. Mehrere Modifikatoren tun nichts. Klicken Sie erneut auf das gleiche Tool, um es zu schließen. Ziehen bewegt den Knopf durch ElvUI, ohne ein Werkzeug zu öffnen. Carbonite besitzt seine Position, während es in der Trägerschale gesammelt wird.
+
+ElvUI -> Mortoize's Auctions -> Launcher und Windows steuern Sichtbarkeit mit gemeinsamer Taste, Begleiteranhängung, Bewegung, Zentrierung und Positionsrücksetzung. ElvUI-Profile speichern Fensterpositionen. Das Bewegungssymbol des Auktionskopfes öffnet seinen nativen Mover; bei geschlossenem AH zeigt EC eine Vorschau auf inerte Position an. Das Kettensymbol befestigt oder löst ein Werkzeug; Rechtsklick löst und öffnet seinen eigenen Mover. Angehängte Rezepte, Guide und Disenchant ersetzen sich gegenseitig, ohne einen Beruf zu schließen oder seine Schlange zu räumen. Die Platzierung bevorzugt rechts, dann links; ein schmaler Bildschirm verwendet ein Vordergrundfenster, ohne den Text zu verkleinern. AH-geöffnete Begleiter schließen sich der AH an; vom Träger geöffnete oder abgesetzte Werkzeuge bleiben unabhängig. Öffnungs- und Geometrieänderungen verschieben sich im Kampf.
+
+Der optionale ElvUI Bag-Header Disenchant Button hat einen separaten Umschalter unter Disenchant. Es öffnet den gleichen Helfer, wirft nie direkt und versteckt nicht den gemeinsamen Launcher. Fehlende ElvUI-Taschen lassen den freigegebenen Launcher verfügbar, es sei denn, Sie verstecken ihn ausdrücklich.
+
+Ein bearbeitbares Feld mit Fokus hat einen blauen Rahmen und den nativen blinkenden Textcursor. Dazu gehören Suchen, Preise, Mengen, Rezeptnotizen und die Single-Line-, Multiline- und numerischen Editoren in EC. Der ruhende Rand kehrt zurück, wenn sich der Fokus bewegt, ein Feld gesperrt ist oder sein Panel geschlossen wird. Automatic/read-only Mengen können nicht Bearbeitungsfokus nehmen. Enter und Escape behalten die normale Aktion jedes Feldes bei.
+
+Befehle: /mauc öffnet die Auktionssteuerung, wenn der AH geöffnet ist; /mauc Rezepte öffnen zwischengespeicherte Rezepte; /mauc Berufe öffnen den Leitfaden; /mauc Einkaufen öffnet Warteschlangen; /mauc verzaubert oder /mauc öffnet das Verzauberungsfeld. /mauc help wählt diesen Leser aus und /mauc config öffnet die Konfiguration von ElvUI.
+
+Wählen Sie ein Kapitel im EC-Baum. Sprach- und Suchhilfe bleiben auf der Leseseite. Durch Ändern der Hilfesprache wird die Benutzeroberfläche nicht neu geladen oder ein aktiver Auktionsvorgang geändert. Der Hilfe-Elternteil selbst zeigt auch diese Startanweisungen an.

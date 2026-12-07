@@ -1,0 +1,9 @@
+# Fehlerbehebung
+
+Wenn eine Auktionssuche wartet, prüfen Sie, ob die AH noch geöffnet ist und ob eine andere Suche oder Transaktion aktiv ist. Der Server kann die nächste Seite drosseln. Stoppen Sie eine unerwünschte Suche, bevor Sie eine andere starten. Ein nicht verfügbares Angebot oder ein unbestätigter Kauf darf nicht als erfolgreicher kostenloser Kauf behandelt werden.
+
+Wenn Rezepte oder Skill-up-Informationen fehlen, öffnen Sie einmal Ihren eigenen Beruf und löschen Sie native Rezeptfilter. Der zwischengespeicherte Browser ersetzt keinen Live-Rezeptindex, der zum Casten benötigt wird. Ein Rezeptziel, fehlende Komponente oder Trainer/book-Anforderung kann eine Nivellierungswarteschlange aus einem gültigen Grund stoppen. Lesen Sie den Next-Craft-Status vor dem Neustart.
+
+Disenchant listet nur Elemente auf, die der technischen Eignung, den Fähigkeiten des Charakters, Regeln und Schutzmaßnahmen entsprechen. Aktivieren Sie den Helfer und mindestens eine Regel. Überprüfen Sie erlaubte Qualität, Artikel-Level-Bereich, Bindung, Quelle, Menge halten, Ausrüstungssets, die nie Liste und Handwerk-Warteschlangen Reservierungen. Ein Bankartikel muss in Taschen vorbereitet werden. Unterbrechen Sie das Basteln und löschen Sie Ihren Cursor, bevor Sie den gegossenen Knopf verwenden.
+
+Der disenchant-Status zeigt die Sperrbedingung oder den nativen Spielfehler an. Wenn der Zauber nicht gestartet wurde, wird kein automatischer Zauber gesendet. Nach einer erfolgreichen Besetzung, sammeln oder schließen Sie seine Beute; der nächste berechtigte Gegenstand wird automatisch ausgewählt. Ein neuer Klick startet es. Diese Hilfeseite kann direkt vom EC Help-Elternteil gelesen werden; Verwenden Sie die Suchhilfe, um Kapitel zu filtern und sie zu löschen, um den gesamten Baum wiederherzustellen.

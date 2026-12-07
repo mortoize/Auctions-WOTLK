@@ -1,0 +1,9 @@
+# Dépannage
+
+Si une recherche aux enchères attend, vérifiez si l'AH est toujours ouvert et si une autre recherche ou transaction est active. Le serveur peut activer la page suivante.  Arrêtez une recherche non désirée avant de commencer une autre.  Une offre non disponible ou un achat non confirmé ne doit pas être traité comme un achat gratuit réussi.
+
+Si des recettes ou des renseignements sur les compétences manquent, ouvrez votre propre profession une fois et limpidisez les filtres de recette natifs. Le navigateur mis en cache ne remplace pas un index de recette en direct nécessaire pour lancer. Un objectif de recette, un composant manquant ou un formateur/book obligatoire peut arrêter une file d'attente de nivellement pour une raison valable.  Lisez son statut de prochaine embarcation avant de redémarrer.
+
+Le désenchanteur ne énumère que les éléments qui répondent à l'admissibilité technique, aux compétences, aux règles et aux protections du personnage. Activer l'aide et au moins une règle.  Vérifier la qualité autorisée, la gamme de niveaux d'éléments, la fixation, la source, garder la quantité, les ensembles d'équipements, la liste jamais et les réservations de queue artisanale. Un article de banque doit être préparé en sacs.  Faites une pause et videz votre curseur avant d'utiliser le bouton de coulée.
+
+L'état désenchante affiche la condition de blocage ou l'erreur de jeu natif. Si le sort n'a pas démarré, aucune distribution automatique n'est envoyée.  Après un casting réussi, collectez ou fermez son butin; le prochain élément admissible est sélectionné automatiquement. Un nouveau clic commence.  Cette page d'aide est lisible directement à partir du parent d'aide EC; utilisez l'aide de recherche pour filtrer les chapitres et le effacer pour restaurer l'arbre entier.

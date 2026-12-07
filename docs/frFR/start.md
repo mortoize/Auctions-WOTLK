@@ -1,0 +1,15 @@
+# Commencer
+
+Ouvrez un encanteur pour utiliser la fenêtre d'enchère. Les onglets Acheter, Vendre, Mes enchères, Marché, Listes, Professions, Ledger et Data partagent les mêmes paramètres enregistrés et l'historique des prix. L'addon cible le WotLK 3.3.5a original et nécessite ElvUI.
+
+Le seul marteau doré et bleu sur la mini-carte ouvre les recettes avec le clic gauche, le guide professionnel avec le clic droit, et désenchanter avec le clic moyen ou Maj + Gauche. Ctrl+Left ouvre Aide; Alt+Left ouvre Lanceur et fenêtres dans EC.  Plusieurs modificateurs ne font rien.  Cliquez à nouveau sur le même outil pour le fermer. Le dragage déplace le bouton à travers ElvUI sans ouvrir d'outil. Le Carbonite possède sa position alors qu'il est collecté dans le plateau de lancement.
+
+ElvUI -> Mortoize's Auctions -> Le lanceur et les fenêtres contrôlent la visibilité du bouton partagé, l'attachement compagnon, le mouvement, le centrage et la réinitialisation de la position. Les profils ElvUI stockent les positions de la fenêtre. Le symbole de déplacement de l'en-tête d'enchère ouvre son mouvement natif ; avec AH fermé, EC affiche un aperçu de position inerte. Le symbole de chaîne fixe ou détache un outil; clic droit détache et ouvre son propre mouvement.  Recettes jointes, guide et désenchantement se remplacent sans fermer une profession ou vider sa file d'attente. Placement préfère à droite, puis à gauche; un écran étroit utilise une fenêtre de premier plan sans rétrécir le texte. Les compagnons ouverts AH se rapprochent de l'AH; les outils ouverts ou détachés par le lanceur restent indépendants. Les changements d'ouverture et de géométrie sont reportés au combat.
+
+Le bouton de désenchanteur en tête de sac en option ElvUI a un basculement séparé sous Désenchant. Il ouvre le même helper, ne lance jamais directement, et ne cache pas le lanceur partagé. Les sacs manquants ElvUI laissent le lanceur partagé disponible à moins que vous ne le cachiez explicitement.
+
+Un champ modifiable avec focus a une bordure bleue et le curseur de texte natif clignotant.  Cela comprend les recherches, les prix, les quantités, les notes de recettes et les éditeurs de lignes uniques, multilignes et numériques dans EC. La bordure de repos revient quand le focus se déplace, un champ est verrouillé ou son panneau se ferme. Automatic/read-seulement les quantités ne peuvent pas prendre la mise au point de l'édition.  Entrez et Escape conservez l'action normale de chaque champ.
+
+Commandes: /mauc ouvre les commandes d'enchères lorsque l'AH est ouvert; recettes /mauc ouvre des recettes caches; professions /mauc ouvre le guide; achats /mauc ouvre des fournitures de file d'attente; désenchant /mauc ou /mauc de ouvre le panneau de désenchantement. /mauc help sélectionne ce lecteur et /mauc config ouvre la configuration ElvUI.
+
+Choisissez un chapitre dans l'arbre CE.  Langue et aide à la recherche restent sur la page de lecture.  Changer la langue d'aide ne recharge pas l'interface utilisateur ou de modifier une opération active d'enchères. Le parent d'aide lui-même affiche également ces instructions de démarrage.

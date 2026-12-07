@@ -1,0 +1,13 @@
+# Posting and pricing rules
+
+Select a bag item on Sell. Post all is enabled for each new selection: stack size and auction count follow all available stock of the exact selected variant, after Keep in bags. Stacks starts at the item's maximum stack size, limited by available stock after your reserve. For a 1000-item cap, 3456 items means 3 x 1000 + 1 x 456. Choose Stacks or Singles, duration and price. The automatic auction count is read-only; uncheck Post all to enter a custom auction count. In stack mode, you may still choose a preferred stack size.
+
+Post all includes the remainder: 47 available items with a stack size of 20 means 2 x 20 and 1 x 7. Bid and buyout for the remainder are proportional to its size, rounded to copper; bid-only listings keep zero buyout. The receipt shows the split, remainder prices and full deposit before posting. The action covers the quantity available when clicked and does not expand to newly acquired items.
+
+One click starts the selected product's posting sequence. Every native call uses uniform stacks, with at most 1000 auctions per batch. The next batch waits for both native acknowledgment and matching bag consumption, then reloads only the same item variant and rechecks reserve, stock, deposit and cursor. The full stacks and remainder have separate ledger entries so invoice quantities stay correct. Stop cancels continuation; AH closure, combat, foreign actions, errors or an unconfirmed timeout stop the sequence without retrying a sent batch. Temporary item locks can delay continuation. The item must be auctionable and present in your bags. After a successful full or partial post, the selection is reconciled against live inventory.
+
+Search the competing offers before using automatic pricing. Choose the intended comparison basis: undercut, follow the minimum, weighted average, maximum or manual price. Your saved minimum, normal and maximum rules decide what happens below the floor or without a usable comparison. A partial or bounded competition result must not silently become a complete-market price.
+
+The starting-bid discount is a percentage below buyout. A 10% discount on a 100g buyout suggests a 90g starting bid, subject to the rule floor. Bid and buyout totals can also be entered separately. Check the displayed amount and duration before posting; gold fields use at most two decimals.
+
+My auctions shows the character's native auctions and price columns. Cancellation needs the selected auction to still be cancellable. Posting and cancellation wait for native acknowledgment; an unconfirmed transaction is not automatically resent.
