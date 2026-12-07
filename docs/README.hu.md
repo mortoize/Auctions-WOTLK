@@ -1,6 +1,6 @@
 # Auctions-WOTLK
 
-> A `0.2.3-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.2.3-RC5` verzió dokumentációja (RC előkiadás).
 
 Auction House workflows, profession goals and controlled purchase operations.
 

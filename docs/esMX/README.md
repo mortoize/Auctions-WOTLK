@@ -1,6 +1,6 @@
 # Mortoizes_Auctions — Español (Latinoamérica)
 
-> Documentación de la versión `0.2.3-RC4` (versión preliminar RC).
+> Documentación de la versión `0.2.3-RC5` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Comenzar](start.md)

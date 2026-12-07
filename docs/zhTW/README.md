@@ -1,6 +1,6 @@
 # Mortoizes_Auctions — 繁體中文
 
-> 版本 `0.2.3-RC4` 文件（RC 預先發佈版本）。
+> 版本 `0.2.3-RC5` 文件（RC 預先發佈版本）。
 
 - [安裝和更新](installation.md)
 - [開始](start.md)
