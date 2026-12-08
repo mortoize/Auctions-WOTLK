@@ -12,6 +12,11 @@ def runtime():
     # These historical scenarios explicitly exercise Hungarian captions.
     # Native auto/default selection is tested by test_localization.py.
     lua.execute('MortoizeLocale_Mortoizes_Auctions="huHU"')
+    def load_documentation(name):
+        path=SOURCE.parent/str(name)/'GuideData.lua'
+        if not path.is_file():return False,'MISSING'
+        lua.execute(path.read_text('utf-8-sig'));return True
+    lua.globals().LoadAddOn=load_documentation
     toc = (SOURCE / 'Mortoizes_Auctions.toc').read_text(encoding='utf-8')
     files = [s.strip() for s in toc.splitlines() if s.strip() and not s.startswith('#')]
     for filename in files:

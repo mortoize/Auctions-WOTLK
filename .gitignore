@@ -329,3 +329,12 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
+
+# Explicit public inputs for the local performance RC.
+!/Development/
+!/Development/lazy_localization.py
+!/Development/test_lazy_documentation.py
+!/Source/
+!/Source/Mortoizes_Auctions_Documentation/
+!/Source/Mortoizes_Auctions_Documentation/GuideData.lua
+!/Source/Mortoizes_Auctions_Documentation/Mortoizes_Auctions_Documentation.toc

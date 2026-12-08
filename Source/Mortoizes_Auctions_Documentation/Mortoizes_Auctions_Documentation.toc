@@ -1,0 +1,6 @@
+## Interface: 30300
+## Title: Mortoizes_Auctions - Documentation
+## Version: 0.2.3-RC6
+## Dependencies: Mortoizes_Auctions
+## LoadOnDemand: 1
+GuideData.lua

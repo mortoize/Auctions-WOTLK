@@ -1,6 +1,11 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["Mortoizes_Auctions_DocumentationLocale"]
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["ACQUISITION_A0F01555"]="Acquisition",
  ["ACQUISITION_COMPLETE_PURCHASED_ITEMS_ARRIVE_BY_MAIL_B3CA99AA"]="Acquisition complete; purchased items arrive by mail.",
  ["ACQUISITION_FINISHED_SKIPPED_OFFERS_F1AA6278"]="Acquisition finished; skipped offers: ",
@@ -965,8 +970,8 @@ L.catalogs["enUS"]={
  ["WORLD_DROP_DESIGN_REQUIRED_USE_THE_THORIUM_SETTINGS_096E258D"]="World-drop design required. Use the Thorium Settings made earlier.",
  ["YELLOW_19DD83F1"]="Yellow",
  ["YOUR_ZONE_CHANGED_SELECT_THE_DESTINATION_AGAIN_EF62FE4A"]="Your zone changed. Select the destination again.",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["ACQUISITION_A0F01555"]="Beszerzés",
  ["ACQUISITION_COMPLETE_PURCHASED_ITEMS_ARRIVE_BY_MAIL_B3CA99AA"]="Beszerzés kész; a megvett tárgyak postán érkeznek.",
  ["ACQUISITION_FINISHED_SKIPPED_OFFERS_F1AA6278"]="Beszerzés befejezve; kihagyott ajánlatok: ",
@@ -1931,8 +1936,8 @@ L.catalogs["huHU"]={
  ["WORLD_DROP_DESIGN_REQUIRED_USE_THE_THORIUM_SETTINGS_096E258D"]="Kell a world-drop design. Használd a korábban előállított Thorium Settinget.",
  ["YELLOW_19DD83F1"]="Sárga",
  ["YOUR_ZONE_CHANGED_SELECT_THE_DESTINATION_AGAIN_EF62FE4A"]="Zónát váltottál. Válaszd ki újra a célt.",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["ACQUISITION_A0F01555"]="Übernahme",
  ["ACQUISITION_COMPLETE_PURCHASED_ITEMS_ARRIVE_BY_MAIL_B3CA99AA"]="Erwerb abgeschlossen; gekaufte Artikel kommen per Post an.",
  ["ACQUISITION_FINISHED_SKIPPED_OFFERS_F1AA6278"]="Erwerb abgeschlossen; übersprungene Angebote: ",
@@ -2897,8 +2902,8 @@ L.catalogs["deDE"]={
  ["WORLD_DROP_DESIGN_REQUIRED_USE_THE_THORIUM_SETTINGS_096E258D"]="World-Drop Design erforderlich. Verwenden Sie die zuvor erstellten Thorium-Einstellungen.",
  ["YELLOW_19DD83F1"]="Gelb",
  ["YOUR_ZONE_CHANGED_SELECT_THE_DESTINATION_AGAIN_EF62FE4A"]="Ihre Zone hat sich verändert. Wählen Sie das Ziel erneut aus.",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["ACQUISITION_A0F01555"]="Achats",
  ["ACQUISITION_COMPLETE_PURCHASED_ITEMS_ARRIVE_BY_MAIL_B3CA99AA"]="Acquisition terminée; les articles achetés arrivent par la poste.",
  ["ACQUISITION_FINISHED_SKIPPED_OFFERS_F1AA6278"]="Acquisition terminée; offres déclassées: ",
@@ -3863,8 +3868,8 @@ L.catalogs["frFR"]={
  ["WORLD_DROP_DESIGN_REQUIRED_USE_THE_THORIUM_SETTINGS_096E258D"]="Conception de gouttes mondiales requise.  Utilisez les paramètres de thorium faits plus tôt.",
  ["YELLOW_19DD83F1"]="Jaune",
  ["YOUR_ZONE_CHANGED_SELECT_THE_DESTINATION_AGAIN_EF62FE4A"]="Votre zone a changé.  Sélectionnez à nouveau la destination.",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["ACQUISITION_A0F01555"]="Adquisición",
  ["ACQUISITION_COMPLETE_PURCHASED_ITEMS_ARRIVE_BY_MAIL_B3CA99AA"]="Adquisición completa; los artículos comprados llegan por correo.",
  ["ACQUISITION_FINISHED_SKIPPED_OFFERS_F1AA6278"]="Adquisición terminada; ofertas cortadas: ",
@@ -4829,8 +4834,8 @@ L.catalogs["esES"]={
  ["WORLD_DROP_DESIGN_REQUIRED_USE_THE_THORIUM_SETTINGS_096E258D"]="Diseño de goteo mundial requerido. Usa los ajustes de Thorium hechos antes.",
  ["YELLOW_19DD83F1"]="Amarillo",
  ["YOUR_ZONE_CHANGED_SELECT_THE_DESTINATION_AGAIN_EF62FE4A"]="Tu zona cambió. Seleccione el destino de nuevo.",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["ACQUISITION_A0F01555"]="Adquisición",
  ["ACQUISITION_COMPLETE_PURCHASED_ITEMS_ARRIVE_BY_MAIL_B3CA99AA"]="Adquisición completa; los artículos comprados llegan por correo.",
  ["ACQUISITION_FINISHED_SKIPPED_OFFERS_F1AA6278"]="Adquisición terminada; ofertas cortadas: ",
@@ -5795,8 +5800,8 @@ L.catalogs["esMX"]={
  ["WORLD_DROP_DESIGN_REQUIRED_USE_THE_THORIUM_SETTINGS_096E258D"]="Diseño de goteo mundial requerido. Usa los ajustes de Thorium hechos antes.",
  ["YELLOW_19DD83F1"]="Amarillo",
  ["YOUR_ZONE_CHANGED_SELECT_THE_DESTINATION_AGAIN_EF62FE4A"]="Tu zona cambió. Seleccione el destino de nuevo.",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["ACQUISITION_A0F01555"]="Приобретение",
  ["ACQUISITION_COMPLETE_PURCHASED_ITEMS_ARRIVE_BY_MAIL_B3CA99AA"]="Приобретение завершено; купленные товары поступают по почте.",
  ["ACQUISITION_FINISHED_SKIPPED_OFFERS_F1AA6278"]="Приобретение завершено; пропущены предложения: ",
@@ -6761,8 +6766,8 @@ L.catalogs["ruRU"]={
  ["WORLD_DROP_DESIGN_REQUIRED_USE_THE_THORIUM_SETTINGS_096E258D"]="Требуется дизайн мирового капота. Используйте настройки тория, сделанные ранее.",
  ["YELLOW_19DD83F1"]="желтый",
  ["YOUR_ZONE_CHANGED_SELECT_THE_DESTINATION_AGAIN_EF62FE4A"]="Ваша зона изменилась. Выберите пункт назначения еще раз.",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["ACQUISITION_A0F01555"]="문의 사항",
  ["ACQUISITION_COMPLETE_PURCHASED_ITEMS_ARRIVE_BY_MAIL_B3CA99AA"]="인수 완료; 구매 항목은 메일로 도착.",
  ["ACQUISITION_FINISHED_SKIPPED_OFFERS_F1AA6278"]="취득 완료; 건너 뛰기 제안: ",
@@ -7727,8 +7732,8 @@ L.catalogs["koKR"]={
  ["WORLD_DROP_DESIGN_REQUIRED_USE_THE_THORIUM_SETTINGS_096E258D"]="World-drop 디자인이 필요합니다. Thorium Settings 를 사용하여 이전을 만듭니다.",
  ["YELLOW_19DD83F1"]="황색",
  ["YOUR_ZONE_CHANGED_SELECT_THE_DESTINATION_AGAIN_EF62FE4A"]="당신의 지역은 바뀝니다. 다시 목적지를 선택하십시오.",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["ACQUISITION_A0F01555"]="购置",
  ["ACQUISITION_COMPLETE_PURCHASED_ITEMS_ARRIVE_BY_MAIL_B3CA99AA"]="采购完成;采购物品通过邮件运抵。",
  ["ACQUISITION_FINISHED_SKIPPED_OFFERS_F1AA6278"]="购置完成; 跳过报价 : ",
@@ -8693,8 +8698,8 @@ L.catalogs["zhCN"]={
  ["WORLD_DROP_DESIGN_REQUIRED_USE_THE_THORIUM_SETTINGS_096E258D"]="需要世界掉落的图纸。使用之前制作的 Thorium Settings。",
  ["YELLOW_19DD83F1"]="黄色",
  ["YOUR_ZONE_CHANGED_SELECT_THE_DESTINATION_AGAIN_EF62FE4A"]="你的区域变了。  再次选择目的地 。",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["ACQUISITION_A0F01555"]="購置",
  ["ACQUISITION_COMPLETE_PURCHASED_ITEMS_ARRIVE_BY_MAIL_B3CA99AA"]="採購完成;採購物品透過郵件運抵。",
  ["ACQUISITION_FINISHED_SKIPPED_OFFERS_F1AA6278"]="購置完成; 跳過報價 : ",
@@ -9659,7 +9664,7 @@ L.catalogs["zhTW"]={
  ["WORLD_DROP_DESIGN_REQUIRED_USE_THE_THORIUM_SETTINGS_096E258D"]="需要世界掉落的圖紙。使用之前製作的 Thorium Settings。",
  ["YELLOW_19DD83F1"]="黃色",
  ["YOUR_ZONE_CHANGED_SELECT_THE_DESTINATION_AGAIN_EF62FE4A"]="你的區域變了。  再次選擇目的地 。",
-}
+} end
 L.englishIndex={
  [" (cached)"]="CACHED_836851D6",
  [" USER GUIDE"]="USER_GUIDE_57B7F492",
