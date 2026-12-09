@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_Auctions",
   "repository": "mortoize/Auctions-WOTLK",
-  "version": "0.2.3-RC6",
-  "previous_version": "0.2.3-RC5",
+  "version": "0.2.4",
+  "previous_version": "0.2.3-RC7",
   "roots": [
     "Mortoizes_Auctions",
     "Mortoizes_Auctions_Documentation"
@@ -234,6 +234,15 @@
   },
   "tests": [
     [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_release_integration_gate.py"
+    ],
+    [
       "Development/localization.py",
       "--check"
     ],
@@ -275,6 +284,24 @@
       "Development",
       "-p",
       "test_lazy_documentation.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_terminology_layout.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_design_identity.py"
     ]
   ],
   "ci_dependencies": [
@@ -287,6 +314,14 @@
   "dependency_addons": [
     "ElvUI_CarboniteRevisited"
   ],
-  "release_notes": "Local performance RC, 2026-12-07. Not published to GitHub.\n\n\n\nCold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.\n\nOriginal WoW3.3.5a/build12340/Lua5.1. Offline regression proof is separate from native FPS/disconnect acceptance. SavedVariables schemas and financial/alias/role ownership remain unchanged.",
-  "previous_local_candidate": "0.2.3-RC2"
+  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "previous_local_candidate": "0.2.3-RC2",
+  "integration": {
+    "required": true,
+    "suite": "Development/release_integration.py",
+    "lock": "Development/integration-lock.json",
+    "architecture": "Development/integration-architecture.json",
+    "selection": "candidate_contracts",
+    "schema": 2
+  }
 }

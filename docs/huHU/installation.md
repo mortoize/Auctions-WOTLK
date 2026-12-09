@@ -7,6 +7,7 @@ Zárd be teljesen a WoW-ot. Az alábbi összes mappát közvetlenül az `Interfa
 Addonmappák:
 
 - `Mortoizes_Auctions`
+- `Mortoizes_Auctions_Documentation`
 
 Frissítés előtt bezárt kliens mellett mentsd a SavedVariables-fájlokat. A fő mentett változók: MortoizesAuctionsDB. A modulmappák és beállítások megőrzendők; más játékos WTF-fájljaival ne írd felül őket.
 

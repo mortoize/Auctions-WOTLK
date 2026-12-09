@@ -12,7 +12,6 @@ A.statChoices={
  {'ITEM_MOD_ATTACK_POWER_SHORT','Attack power','Támadóerő'}, {'ITEM_MOD_SPELL_POWER_SHORT','Spell power','Varázserő'},
  {'ITEM_MOD_MANA_REGENERATION_SHORT','Mana / 5 sec','Mana / 5 mp'}, {'ITEM_MOD_RESILIENCE_RATING_SHORT','Resilience','Ellenállóképesség'},
 }
-local categoryHU={Weapon='Fegyver',Armor='Páncél',Container='Tároló',Consumable='Fogyóeszköz',Glyph='Glifa',['Trade Goods']='Alapanyagok',Projectile='Lőszer',Quiver='Tegez',Recipe='Recept',Gem='Drágakő',Miscellaneous='Egyéb',Quest='Küldetés',Cloth='Szövet',Leather='Bőr',Mail='Lánc',Plate='Lemez',Shield='Pajzs',Shields='Pajzsok',Head='Fej',Neck='Nyak',Shoulder='Váll',Back='Hát',Chest='Mellkas',Wrist='Csukló',Hands='Kéz',Waist='Derék',Legs='Láb',Feet='Lábfej',Finger='Gyűrű',Trinket='Ékszer',Red='Piros',Blue='Kék',Yellow='Sárga',Purple='Lila',Green='Zöld',Orange='Narancs',Meta='Meta',Simple='Egyszerű',Prismatic='Prizmatikus',Other='Egyéb',Bag='Táska',Parts='Alkatrészek',Devices='Eszközök',Explosives='Robbanóanyagok',Jewelcrafting='Ékszerészet',Metal='Fém',['Metal & Stone']='Fém és kő',Herb='Gyógynövény',Enchanting='Bűvölés',Materials='Anyagok',Cooking='Főzés',Alchemy='Alkímia',Blacksmithing='Kovácsolás',Engineering='Mérnökség',Tailoring='Szabóság',Leatherworking='Bőrművesség',Book='Könyv',Potion='Ital',Elixir='Elixír',Flask='Flaska',['Food & Drink']='Étel és ital',Scroll='Tekercs',Bandage='Kötszer',Mount='Hátas',Pet='Kisállat',Reagent='Reagens',Junk='Ócskaság'}
 function A:CategoryLabel(name)
  return name
 end

@@ -32,7 +32,7 @@ A:Market(true).items['39339']={link='',days={},lastSeen=A:Now(),lastChecked=A:No
 A:Changed();A:Render();drain();A:Render()
 local found
 for _,row in ipairs(A.marketView.rows) do if row.key=='39339' then found=row end end
-ok(found and found.name=='Tárgy betöltése…' and found.link=='','uncached item never displayed as numeric ID')
+ok(found and found.name=='Item betöltése…' and found.link=='','uncached item never displayed as numeric ID')
 GetItemInfo=originalInfo
 advance(6);A:Render();drain();A:Render()
 for _,row in ipairs(A.marketView.rows) do if row.key=='39339' then found=row end end

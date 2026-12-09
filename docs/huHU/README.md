@@ -1,6 +1,6 @@
 # Mortoizes_Auctions — Magyar
 
-> A `0.2.3-RC5` verzió dokumentációja (RC előkiadás).
+> A `0.2.4` verzió dokumentációja (stabil kiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Kezdés és gyors elérés](start.md)

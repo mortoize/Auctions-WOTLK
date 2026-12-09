@@ -7,6 +7,7 @@ Schließe WoW vollständig. Entpacke alle unten aufgeführten Ordner direkt nach
 Addonordner:
 
 - `Mortoizes_Auctions`
+- `Mortoizes_Auctions_Documentation`
 
 Sichern Sie SavedVariables mit dem Client, der vor einem Update geschlossen wurde. Primär gespeicherte Variablen: MortoizesAuctionsDB. Modulordner und alte Einstellungen aufbewahren; WTF nicht mit Dateien anderer überschreiben.
 

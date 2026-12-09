@@ -1,6 +1,6 @@
 # Mortoizes_Auctions — Deutsch
 
-> Dokumentation für Version `0.2.3-RC5` (RC-Vorabversion).
+> Dokumentation für Version `0.2.4` (stabile Veröffentlichung).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Angefangen haben](start.md)

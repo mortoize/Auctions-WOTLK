@@ -43,6 +43,7 @@ function A:CreateButton(parent,caption,x,y,width,action)
  local font=b:CreateFontString(nil,'OVERLAY','GameFontNormal'); font:SetPoint('TOPLEFT',4,-2); font:SetPoint('BOTTOMRIGHT',-4,2); font:SetJustifyH('CENTER'); font:SetJustifyV('MIDDLE'); font:SetWordWrap(false)
  A:UIFont(font)
  b:SetFontString(font); b.captionText=font; b:SetText(caption or ''); b:SetScript('OnClick',action)
+ local L=_G["Mortoizes_Auctions_DocumentationLocale"];if L then L:FitButton(b,font)end
  -- Custom captions are not automatically dimmed by the native Button state.
  local enable,disable=b.Enable,b.Disable
  b.Enable=function(self) enable(self);self:SetAlpha(1);A:UIFont(font) end

@@ -3,8 +3,8 @@ if not E then return end
 local A = E:NewModule('MortoizesAuctions')
 E.MortoizesAuctions = A
 MortoizesAuctions = A
-A.version = '0.2.3-RC6'
-A.title = "|cffd7b56dMortoize's|r |cff76b8e7Auctions|r"
+A.version = '0.2.4'
+A.title = "|cff76b8e7Mortoize's|r |cffd7b56dAuctions|r"
 A.jobs, A.debugLog = {}, {}
 A.limits = {items=12000, points=120000, markets=12, rows=5000, bins=48000, logs=10000, pending=200, lists=50, listItems=500, rules=2000, characters=64, aggregates=1536, diagnostics=200}
 A.defaults = {browsePriceBasis='average',professionFarm=true,professionVendor=false,professionRefreshMinutes=10,language='huHU', scanMode='pages', days=30, staleDays=90, ledgerDays=90, months=12, autoOpen=true, tooltip=true, market='auto', budget=2, bidDiscount=10, undercut=1, duration=2, stack=20, keep=0, minimum=0, normal=0, maximum=0, below='skip', absent='normal', percent=false}

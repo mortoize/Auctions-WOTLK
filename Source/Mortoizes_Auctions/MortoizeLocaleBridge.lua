@@ -6,7 +6,7 @@ if not A then return end
 L.legacySelection=function()return MortoizesAuctionsDB and MortoizesAuctionsDB.settings and MortoizesAuctionsDB.settings.language end
 L.rootKey="mortoizesAuctions";L.helpKey="help"
 L.standalone=false
-L.title=A.title or A.DisplayName or A.Name or ADDON
+L.title="|cff76b8e7Mortoize's|r |cffd7b56dAuctions|r"
 A.DocumentationLocale=L
 local function text(en,hu,language)return L:Text(en,hu,language)end
 local function branch()return L:Language()=="huHU"and"hu"or"en"end

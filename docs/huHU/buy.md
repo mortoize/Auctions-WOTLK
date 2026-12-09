@@ -1,6 +1,6 @@
 # Vásárlás és bevásárlólisták
 
-Jelölj ki ajánlatot, majd használd a Kivásárlás vagy Licit műveletet. A teljes stack mennyiségét és összegét ellenőrizd: a natív AH egész aukciós stacket ad el. Minden vásárláshoz valódi kattintás kell. Licitáláskor az aktuális és minimumlicitnek is egyeznie kell. Kivásárlásnál a megváltozott licit megengedett, ha a buyout, az eladó, a tárgyváltozat és a stackméret változatlan.
+Jelölj ki ajánlatot, majd használd a Kivásárlás vagy Licit műveletet. A teljes stack mennyiségét és összegét ellenőrizd: a natív AH egész aukciós stacket ad el. Minden vásárláshoz valódi kattintás kell. Licitáláskor az aktuális és minimumlicitnek is egyeznie kell. Kivásárlásnál a megváltozott licit megengedett, ha a buyout, az eladó, az itemváltozat és a stackméret változatlan.
 
 Először az aktuális natív oldalt ellenőrizzük. Ugyanazon oldal több tervezett stackje külön query nélkül előkészíthető, ha az előző vételt a lista már eltávolította. Elmozdult ajánlatnál az összeillő eredeti keresés és oldalszám, a szomszédok, majd a teljes tartalékkeresés következik. Lejárt előkészítésnél új ellenőrzés kell.
 
