@@ -169,7 +169,7 @@ function A:OpenTool(key,origin)
  if f then
   if key=='recipes' then
    if self.CaptureSkilletRecipes then self:CaptureSkilletRecipes() end
-   self:CaptureKnownRecipes()
+   self:RequestKnownRecipes()
    local catalog=self:RecipeCatalog()
    if next(catalog) then
     f.catalog=catalog

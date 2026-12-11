@@ -327,6 +327,18 @@
     "docs/zhTW/trouble.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt"
+    "requirements-ci.txt",
+    "Development/job_fixture.py",
+    "Development/test_job_progress.py",
+    "Development/tests/scheduler_before.lua",
+    "Development/native_capture_fixture.py",
+    "Development/test_native_capture.py",
+    "Development/test_manual_recipe_capture.py",
+    "Development/skillet_capture_fixture.py",
+    "Development/test_skillet_capture.py",
+    "Development/tests/skillet_capture_before.lua",
+    "Development/recipe_sort_fixture.py",
+    "Development/test_recipe_sort.py",
+    "Development/tests/recipe_sort_before.lua"
   ]
 }

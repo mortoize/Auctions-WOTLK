@@ -3,7 +3,7 @@ if not E then return end
 local A = E:NewModule('MortoizesAuctions')
 E.MortoizesAuctions = A
 MortoizesAuctions = A
-A.version = '0.2.4'
+A.version = '0.2.5-RC1'
 A.title = "|cff76b8e7Mortoize's|r |cffd7b56dAuctions|r"
 A.jobs, A.debugLog = {}, {}
 A.limits = {items=12000, points=120000, markets=12, rows=5000, bins=48000, logs=10000, pending=200, lists=50, listItems=500, rules=2000, characters=64, aggregates=1536, diagnostics=200}
@@ -39,7 +39,14 @@ end
 function A:Notify(text) self.status=self:TextToken(text); E:Print(self.title..': '..self.status); self:Dirty() end
 function A:Dirty() self.dirty=true; if self.driver then self.driver:Show() end end
 function A:Job(key,fn)
- self.jobs[key]=coroutine.create(fn); if self.driver then self.driver:Show() end
+ if type(fn)~='function' then coroutine.create(fn) end
+ if key=='bags' and self.jobs[key] then self.bagsJobPending=fn
+ else
+  self.jobs[key]=coroutine.create(fn)
+  self.jobQueue=self.jobQueue or {};self.jobQueued=self.jobQueued or {}
+  if not self.jobQueued[key] then self.jobQueue[#self.jobQueue+1]=key;self.jobQueued[key]=true end
+ end
+ if self.driver then self.driver:Show() end
 end
 function A:Yield() coroutine.yield() end
 function A:Key(link)
@@ -80,17 +87,32 @@ function A:Tick(elapsed)
  if self.OfferPageTick then self:OfferPageTick() end
  if self.mailOpen and self.mailDue and GetTime()>=self.mailDue then self.mailDue=nil; self:ReadMail() end
  local start=debugprofilestop and debugprofilestop() or GetTime()*1000
- local ready={}; for key in pairs(self.jobs) do ready[#ready+1]=key end
- for _,key in ipairs(ready) do
+ local ready,queued={},{}
+ for _,key in ipairs(self.jobQueue or {}) do if self.jobs[key] and not queued[key] then ready[#ready+1]=key;queued[key]=true end end
+ -- Retain compatibility with native consumers that cancel/insert jobs directly.
+ for key in pairs(self.jobs) do if not queued[key] then ready[#ready+1]=key;queued[key]=true end end
+ self.jobQueue,self.jobQueued=ready,queued
+ if not self.jobs.bags then self.bagsJobPending=nil end
+ local count=#ready
+ for n=1,count do
+  local key=table.remove(ready,1);queued[key]=nil
   local co=self.jobs[key]
   if co then
    local ok,err=coroutine.resume(co)
-   if not ok then self.jobs[key]=nil; self:Trace('job-error',err); self:Notify(err)
-   elseif coroutine.status(co)=='dead' and self.jobs[key]==co then self.jobs[key]=nil end
+   if not ok or coroutine.status(co)=='dead' then
+    if self.jobs[key]==co then
+     self.jobs[key]=nil
+     if key=='bags' and self.bagsJobPending then local pending=self.bagsJobPending;self.bagsJobPending=nil;self:Job(key,pending) end
+    end
+    if not ok then self:Trace('job-error',err);self:Notify(err) end
+   end
   end
+  if self.jobs[key] and not queued[key] then ready[#ready+1]=key;queued[key]=true end
   local now=debugprofilestop and debugprofilestop() or GetTime()*1000
   if now-start>=self.db.settings.budget then break end
  end
+ if not self.jobs.bags then self.bagsJobPending=nil end
+ if not next(self.jobs) then self.jobQueue=nil;self.jobQueued=nil end
  if self.dirty and self.window and self.window:IsShown() and (not self.drawAt or GetTime()>=self.drawAt) then
   self.dirty=false; self.drawAt=GetTime()+0.2; self:Render()
  end

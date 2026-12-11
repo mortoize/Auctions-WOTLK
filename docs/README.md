@@ -1,6 +1,6 @@
 # Mortoizes_Auctions
 
-> Documentation for version `0.2.4` (stable release).
+> Documentation for version `0.2.5-RC1` (RC prerelease).
 
 ## Support development
 

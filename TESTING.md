@@ -27,3 +27,74 @@ Compatibility depends on API/capability/data contracts, never equality of addon 
 All16 own products and their internal modules/storage/communication/absence decisions are documented in the maintained `D:/WotLK/Addons/_Knowledge/ADDON_ARCHITECTURE.md` and the checked-in machine architecture. Changed contracts require updates to the affected product's contract snapshot, the canonical architecture and actual producer/consumer, partner absence and recovery tests. Explicit RUIS presentation adapters and MRC private paladin hand-back remain the only documented task takeovers; no implicit foreign SavedVariables writes.
 
 Shared InspectData snapshots/metrics reach GRM without a second inspect or foreign native talent read. Fresh GUID/class/snapshot identity, complete/reliable active talents, inactive tuple preservation, stable gear, combat/native permissions/opt-in/note ACK still apply. Ready Check's response window is mandatory even with legacy settings. RaidFails packs use payload ABI1 plus full catalog validation, not matching RC numbers. Native raid/UI/font/caret/combat/taint/server ACK/FPS/Swatter acceptance remains separate from offline PASS.
+
+
+PerformanceS34 B17 job prerequisite: test_job_progress.py uses the complete
+portable actual TOC/native BAG_UPDATE -> SnapshotBags/visibility/profession
+callbacks. AUCTIONS_TEST_SOURCE/AUCTIONS_TEST_ARCHIVE select exact main source
+or installer; no installed-game/test script imports. Bags finish the active
+coroutine, coalescing one latest followup; all other keyed jobs retain latest
+selection replacement. Ready keys rotate across budget-limited resumes; new keys
+added during a resume wait until next tick; existing ready keys retain latest
+replacement at service. Native direct cancellation and
+replacement/error ownership, callback type errors and weak cancellation are
+covered. Existing full Tick prework/render/driver/native stock semantics remain.
+The jobs time budget does not preempt a single resume or include earlier native
+pricing/browser/scan/mail callbacks. Native recipecapture and GRM/DataStore
+collector questions are separate open B17 parts; native StabilityMonitor and
+raid/combat/ACK/render/latency acceptance remains separate from offline PASS.
+
+
+PerformanceS35 extends test_job_progress.py with the actual active AH profession
+view under a continuous bags stream. Profession work captures the bags owner at
+first service, waits for that exact coroutine, and cannot be held by future dirty
+batches. Existing ready work and native transaction-time synchronous stock/quote
+guards remain. This is a separate B17 consumer closure; native recipecapture and
+GRM/DataStore collector questions still require independent analysis/tests.
+
+
+PerformanceS36 adds test_native_capture.py using the actual public full TOC,
+native event frame, secure setter hooks and Core coroutine scheduler. It asserts
+private atomic publication, all native recipe fields/caps/aliases/invalid rows,
+filter/header/search/session/link/rank/row/getter/book identity and reentry,
+close/error/cancellation lifetime, exact synchronous fallback and recipe book ->
+catalog/materials/live CraftQueue. AUCTIONS_TEST_SOURCE/AUCTIONS_TEST_ARCHIVE
+bind source or candidate ZIP. No installed game imports. Existing Reading catalog
+entry supplies ten-language pending status; generated translations are unchanged.
+Other direct manual capture callers and GRM/DataStore collector overlap remain
+open B17 parts. Native final sort/render/call costs are measured separately in
+the local evidence; no hard 2ms/native FPS/heap/latency claim.
+
+
+PerformanceS37 test_manual_recipe_capture.py exercises each actual own manual
+button/open route: picker, workspace reopen, Rescan, guide Refresh and professions
+Refresh. Private atomic native work updates current consumers and keeps later
+route/manual-skill/hide changes; no old-view callback. Current work coalesces;
+native close/source/reentry cancellation and unknown/missing/closed synchronous
+fallback/default public return are retained. The original15 native and18 job
+methods stay required. Explicit optional Skillet adapter/final render/collectors
+and native StabilityMonitor remain separate; this closes own manual native
+entry scheduling under known original native capabilities only.
+
+
+PerformanceS38 test_skillet_capture.py compares complete own adapter books with
+the frozen own S37 callback (tests/skillet_capture_before.lua), using a public
+capability-shaped provider. Native/cold/3000stored/5000visited boundaries,
+direct-ID precedence, ambiguous live pairs after insertion, incremental index,
+profession/name/output/enchant partitions, invalid decode/yield/reagents,
+metatable fallback, native COW invalidation and temporary index lifetime are
+covered. AUCTIONS_TEST_SOURCE/AUCTIONS_TEST_ARCHIVE select actual source/ZIP.
+This tests the own bridge contract; actual native Skillet runtime, final
+sort/render and StabilityMonitor acceptance remain separate.
+
+
+PerformanceS39 test_recipe_sort.py uses the complete public runtime and exact
+frozen own S38 sorter/dependencies. Comparison work for strictly sorted book
+rows, all seven modes/directions/missing-info/return/callback order, ties,
+empty/singleton/sparse/mixed/nonfinite/object/metatable/protectedfalse inputs,
+current table.sort/public wrapper behavior, full native picker and weak row
+lifetime are covered. test_skillet_capture.py additionally proves protected
+__metatable=false dynamic alias reads against the original frozen own adapter.
+The first-catalog-sort-removal experiment was rejected because native getter
+and external sortKey callback order changed. Actual public catalog unchanged.
+Native StabilityMonitor/client/provider/CPU/heap/render acceptance is separate.

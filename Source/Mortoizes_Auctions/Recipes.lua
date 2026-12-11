@@ -35,13 +35,18 @@ end
 function A:RecipeByID(id)
  return self:OwnRecipes()[tonumber(id) or id]
 end
-function A:CaptureKnownRecipes()
+local function captureKnownRecipes(self,work)
  if not self.db or not GetTradeSkillLine or not GetNumTradeSkills or not GetTradeSkillRecipeLink or not GetTradeSkillInfo or not GetTradeSkillNumReagents or not GetTradeSkillReagentInfo or not GetTradeSkillReagentItemLink or not GetTradeSkillItemLink or not GetTradeSkillNumMade then return true end
  if IsTradeSkillLinked and IsTradeSkillLinked() then return true end
  local profession=self:NativeProfessionName(GetTradeSkillLine());if not profession then return true end
  if GetNumSkillLines and not self:LearnedRecipeProfessions()[profession] then return true end
  local count=GetNumTradeSkills();if count>5000 then return true end
  local db=self.db.nativeRecipes or {};local key=self:Character();local record=db[key] or {recipes={},at=self:Now()}
+ if work then
+  local copy={};for k,v in pairs(db) do copy[k]=v;if not work:Step() then return false end end;db=copy
+  copy={};for k,v in pairs(record) do copy[k]=v end;record=copy
+  copy={};for k,v in pairs(record.recipes) do copy[k]=v;if not work:Step() then return false end end;record.recipes=copy
+ end
  local rank=self:RecipeProfessionRank(profession)
  local route=self:WorkshopRoute(profession)
  local aliases={}
@@ -50,6 +55,7 @@ function A:CaptureKnownRecipes()
    local key=old.name..'/'..((old.link or ''):match('item:%d+') or '')
    aliases[key]=aliases[key] or {};table.insert(aliases[key],oldID)
   end
+  if work and not work:Step() then return false end
  end
  local group='Other';local found=false;local complete=true;local size=self:Count(record.recipes)
  for i=1,count do
@@ -87,6 +93,10 @@ function A:CaptureKnownRecipes()
      r.nativeProfession=route and route.skillLineId
      r.difficulty=kind
      r.difficultyRank=rank
+     if work then
+      local currentName,currentKind=GetTradeSkillInfo(i)
+      if currentName~=name or currentKind~=kind or GetTradeSkillRecipeLink(i)~=link then work:Changed();return false end
+     end
      local previous=record.recipes[id]
      if not previous then size=size+1 end
      local alias=r.name..'/'..((r.link or ''):match('item:%d+') or '')
@@ -96,17 +106,30 @@ function A:CaptureKnownRecipes()
     else complete=false end
    else complete=false end
   end
+  if work and not work:Step(true) then return false end
  end
+ if work and not work:Valid() then work:Changed();return false end
  if found then
   record.at=self:Now();db[key]=record
-  local function sizeAll() local n=0;for _,v in pairs(db) do n=n+self:Count(v.recipes) end;return n end
-  while self:Count(db)>8 or sizeAll()>12000 do
+  local function sizeAll()
+   local n=0
+   for _,v in pairs(db) do
+    if work then for _ in pairs(v.recipes) do n=n+1;if not work:Step() then return end end
+    else n=n+self:Count(v.recipes) end
+   end
+   return n
+  end
+  while true do
+   local total=sizeAll();if not total then return false end
+   if self:Count(db)<=8 and total<=12000 then break end
    local oldest,at;for k,v in pairs(db) do if k~=key and (not at or v.at<at) then oldest=k;at=v.at end end
    if not oldest then break end;db[oldest]=nil
   end
+  if work and not work:Valid() then work:Changed();return false end
   self.crafterIndex=nil;self.db.nativeRecipes=db
+  if work then work.map=db;work.record=record;work.recipes=record.recipes end
  end
- if self.recipePicker and self.recipePicker:IsShown() then self.recipePicker.catalog=self:RecipeCatalog();self:RenderRecipePicker() end
+ if not work and self.recipePicker and self.recipePicker:IsShown() then self.recipePicker.catalog=self:RecipeCatalog();self:RenderRecipePicker() end
  return complete and count>0
 end
 function A:ExpandCraftHeaders()
@@ -289,19 +312,123 @@ function A:ResizeRecipeList(p)
  self.lastImportedListName=target;self:SnapshotBags(false);self:Dirty()
  if self.ah then local ok,why=self:StartListPriceScan();if not ok then self:Notify(why) end end
 end
+-- Only our native event route yields. Public/manual captures retain their exact
+-- synchronous return contract, including wrappers installed by other addons.
+local synchronousCapture=function(self)
+ self:InvalidateNativeRecipeCapture()
+ return captureKnownRecipes(self)
+end
+A.CaptureKnownRecipes=synchronousCapture
 local events=CreateFrame('Frame')
+local captureEpoch=0
+local activeCapture
+local hooks={}
+local setters={'SetTradeSkillSubClassFilter','SetTradeSkillInvSlotFilter','TradeSkillOnlyShowMakeable','ExpandTradeSkillSubClass','CollapseTradeSkillSubClass','CloseTradeSkill','SetTradeSkillItemNameFilter'}
+local getters={'GetTradeSkillLine','IsTradeSkillLinked','GetNumTradeSkills','GetTradeSkillRecipeLink','GetTradeSkillInfo','GetTradeSkillNumReagents','GetTradeSkillReagentInfo','GetTradeSkillReagentItemLink','GetTradeSkillItemLink','GetTradeSkillNumMade','GetTradeSkillIcon','GetTradeSkillDescription','GetTradeSkillCooldown','GetTradeSkillTools','GetNumSkillLines','GetSkillLineInfo','GetSpellInfo'}
+local function cancelCapture(retry)
+ captureEpoch=captureEpoch+1
+ local work=activeCapture
+ activeCapture=nil
+ if work and A.jobs.nativeRecipes==work.co then A.jobs.nativeRecipes=nil end
+ if work and retry then events.pending=events.pending or .05 end
+end
+-- Both own recipe writers invalidate a private draft, even when updating fields
+-- in place. No revision or coroutine is persisted in the recipe book.
+function A:InvalidateNativeRecipeCapture() cancelCapture(true) end
+local function installCaptureHooks()
+ if type(hooksecurefunc)~='function' then return false end
+ for i,name in ipairs(setters) do
+  local fn=_G[name]
+  if type(fn)~='function' then
+   if i<=6 then return false end
+  elseif hooks[name]~=fn then
+   -- A replaced setter has unknown ownership. A new job must stay synchronous.
+   if hooks[name] then return false end
+   hooksecurefunc(name,function()
+    if name=='CloseTradeSkill' then cancelCapture(false);events.closed=true;events.pending=nil;events.openWorkshop=nil
+    else cancelCapture(true) end
+   end)
+   hooks[name]=_G[name]
+  end
+ end
+ return true
+end
+local function newCapture()
+ if A.CaptureKnownRecipes~=synchronousCapture or not installCaptureHooks() then return end
+ if not A.db or type(GetNumTradeSkills)~='function' or type(GetTradeSkillLine)~='function' or type(IsTradeSkillLinked)~='function' then return end
+ for i=4,10 do if type(_G[getters[i]])~='function' then return end end
+ if IsTradeSkillLinked() then return end
+ local raw=GetTradeSkillLine();local profession=A:NativeProfessionName(raw)
+ if not profession then return end
+ local map=A.db.nativeRecipes;local key=A:Character();local record=map and map[key]
+ local rank,cap=A:RecipeProfessionRank(profession)
+ local work={epoch=captureEpoch,db=A.db,map=map,key=key,record=record,recipes=record and record.recipes,
+  raw=raw,profession=profession,count=GetNumTradeSkills(),rank=rank,cap=cap,owners={},steps=0}
+ for _,name in ipairs(getters) do work.owners[name]=_G[name] or false end
+ for _,name in ipairs(setters) do work.owners[name]=_G[name] or false end
+ work.search=TradeSkillFrameEditBox;work.searchGetter=work.search and work.search.GetText
+ work.searchText=work.searchGetter and work.search:GetText()
+ function work:Changed()
+  if activeCapture==self then cancelCapture(true) end
+ end
+ function work:Owned()
+  if activeCapture~=self or captureEpoch~=self.epoch or A.jobs.nativeRecipes~=self.co or A.db~=self.db or A:Character()~=self.key then return false end
+  if A.CaptureKnownRecipes~=synchronousCapture or A.db.nativeRecipes~=self.map or (self.map and self.map[self.key])~=self.record or (self.record and self.record.recipes)~=self.recipes then return false end
+  for name,owner in pairs(self.owners) do if (_G[name] or false)~=owner then return false end end
+  if TradeSkillFrameEditBox~=self.search or (self.search and self.search.GetText)~=self.searchGetter then return false end
+  return true
+ end
+ function work:Valid()
+  if not self:Owned() then return false end
+  if self.searchGetter and self.search:GetText()~=self.searchText then return false end
+  if IsTradeSkillLinked() or GetTradeSkillLine()~=self.raw or A:NativeProfessionName(self.raw)~=self.profession or GetNumTradeSkills()~=self.count then return false end
+  local currentRank,currentCap=A:RecipeProfessionRank(self.profession)
+  -- Native getters may reenter the event/filter or book writer callbacks.
+  return currentRank==self.rank and currentCap==self.cap and self:Owned()
+ end
+ function work:Step(row)
+  if activeCapture~=self or captureEpoch~=self.epoch then return false end
+  self.steps=self.steps+1
+  if self.steps>=(row and 64 or 512) or (debugprofilestop and debugprofilestop()-self.started>=2) then
+   if not self:Valid() then self:Changed();return false end
+   self.steps=0;A:Yield();self.started=debugprofilestop and debugprofilestop() or 0
+   if not self:Valid() then self:Changed();return false end
+  end
+  return true
+ end
+ return work
+end
+local function finishCapture(captured,epoch)
+ if epoch~=captureEpoch then return end
+ if events.openWorkshop and GetTradeSkillLine and not (IsTradeSkillLinked and IsTradeSkillLinked()) then
+  local route=A:WorkshopRoute(A:NativeProfessionName(GetTradeSkillLine()))
+  if route then
+   events.openWorkshop=nil;A.liveWorkshop=route.baseProfession or route.name
+   A:InstallProfessionPresenters();A:ShowRecipePicker(route.id,true)
+  end
+ end
+ A:ProfessionProgressChanged()
+ if (not captured or events.openWorkshop) and (events.retries or 0)<4 then
+  events.retries=(events.retries or 0)+1;events.pending=.5
+ else events.openWorkshop=nil end
+end
 for _,event in ipairs({'TRADE_SKILL_SHOW','TRADE_SKILL_UPDATE','SKILL_LINES_CHANGED'}) do events:RegisterEvent(event) end
 events:RegisterEvent('TRADE_SKILL_CLOSE')
 events:SetScript('OnEvent',function(_,event)
+ cancelCapture(false)
+ local epoch=captureEpoch
  A.liveGoalRecipes=nil
  if event=='TRADE_SKILL_CLOSE' then
-  events.openWorkshop=nil;events.pending=nil;A:EndWorkshopSession();return
+  events.closed=true;events.openWorkshop=nil;events.pending=nil;A:EndWorkshopSession();return
  end
  if not A.initialized then return end
  if event=='TRADE_SKILL_SHOW' then
+  events.closed=nil
   local own=A:OpenWorkshopProfession()
+  if epoch~=captureEpoch then return end
   if not own then A:EndWorkshopSession() end
   local name=GetTradeSkillLine and GetTradeSkillLine()
+  if epoch~=captureEpoch then return end
   if (IsTradeSkillLinked and IsTradeSkillLinked()) or (not own and name and name~='' and name~='UNKNOWN' and name~=UNKNOWN) then
    A.configWorkshop=nil
    if A.recipePicker and A.recipePicker:IsShown() then A.recipePicker:Hide() end
@@ -310,26 +437,67 @@ events:SetScript('OnEvent',function(_,event)
   A.liveWorkshop=own
   A:InstallProfessionPresenters()
  end
+ if epoch~=captureEpoch then return end
  events.pending=events.pending or .05;events.retries=0
 end)
 function A:CancelWorkshopOpening() events.openWorkshop=nil end
+local function beginCapture(nativeEvent)
+   if events.openWorkshop then A:ExpandCraftHeaders() end
+   if events.closed then return end
+   local epoch=captureEpoch
+   local work=newCapture()
+   if epoch~=captureEpoch or events.closed then return end
+   if work then
+    activeCapture=work
+    A:Job('nativeRecipes',function()
+     work.started=debugprofilestop and debugprofilestop() or 0
+     if not work:Valid() then work:Changed();return end
+     local captured=captureKnownRecipes(A,work)
+     if not work:Valid() then work:Changed();return end
+     activeCapture=nil
+     A.jobs.nativeRecipes=nil
+     if A.recipePicker and A.recipePicker:IsShown() then A.recipePicker.catalog=A:RecipeCatalog();A:RenderRecipePicker() end
+     finishCapture(captured,work.epoch)
+    end)
+    work.co=A.jobs.nativeRecipes
+    -- Present the existing book immediately, with a reading status. Native
+    -- controls stay usable; closing this host cancels via native close/session.
+    if nativeEvent and events.openWorkshop then
+     local route=A:WorkshopRoute(work.profession)
+     if route then
+      events.openWorkshop=nil;A.liveWorkshop=route.baseProfession or route.name
+      A:InstallProfessionPresenters();A:ShowRecipePicker(route.id,true)
+     end
+    end
+   else
+    local captured=A:CaptureKnownRecipes()
+    if nativeEvent then finishCapture(captured,captureEpoch) end
+    return captured
+   end
+end
+-- Own UI refreshes consume the existing book immediately, then the ordinary
+-- current-view notifications consume the atomic completed book. No delayed
+-- callback retains or retargets the initiating frame/route/selection.
+function A:RequestKnownRecipes()
+ if events.closed then return self:CaptureKnownRecipes() end
+ if activeCapture and activeCapture:Valid() then return end
+ if activeCapture then cancelCapture(false) end
+ events.pending=nil;events.retries=0
+ return beginCapture(false)
+end
 events:SetScript('OnUpdate',function(_,dt)
+ if activeCapture and A.jobs.nativeRecipes~=activeCapture.co then
+  -- Core owns resume/error handling. Drop an errored or externally cancelled
+  -- draft here as well; it must not retain an abandoned private recipe graph.
+  cancelCapture(false)
+  if A.recipePicker and A.recipePicker:IsShown() then A:RenderRecipePicker() end
+  if (events.retries or 0)<4 then events.retries=(events.retries or 0)+1;events.pending=.5 end
+ end
+ if events.closed then events.pending=nil;return end
  if events.pending then events.pending=events.pending-dt
   if events.pending<=0 then
    events.pending=nil
-   if events.openWorkshop then A:ExpandCraftHeaders() end
-   local captured=A:CaptureKnownRecipes()
-   if events.openWorkshop and GetTradeSkillLine and not (IsTradeSkillLinked and IsTradeSkillLinked()) then
-    local route=A:WorkshopRoute(A:NativeProfessionName(GetTradeSkillLine()))
-    if route then
-     events.openWorkshop=nil;A.liveWorkshop=route.baseProfession or route.name
-     A:InstallProfessionPresenters();A:ShowRecipePicker(route.id,true)
-    end
-   end
-   A:ProfessionProgressChanged()
-   if (not captured or events.openWorkshop) and (events.retries or 0)<4 then
-    events.retries=(events.retries or 0)+1;events.pending=.5
-   else events.openWorkshop=nil end
+   beginCapture(true)
   end
  end
 end)

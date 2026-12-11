@@ -4,11 +4,42 @@ function A:HasSkillet()
  return type(Skillet)=='table' and type(Skillet.stitch)=='table' and type(Skillet.stitch.DecodeRecipe)=='function' and type(Skillet.GetPlayerQueues)=='function'
 end
 function A:CaptureSkilletRecipes()
+ self:InvalidateNativeRecipeCapture()
  if not self.db or not self:HasSkillet() then return end
  local data=Skillet.db and Skillet.db.server and Skillet.db.server.recipes
  data=data and data[UnitName('player')];if type(data)~='table' then return end
  local learned=self:LearnedRecipeProfessions();local db=self.db.nativeRecipes or {};local key=self:Character()
  local record=db[key] or {recipes={},at=self:Now()};local size=self:Count(record.recipes);local visited=0;local changed=false
+ -- Build only when a decoded recipe misses its direct ID. Unique identities
+ -- avoid a full book scan for each row; ambiguous names keep the original
+ -- live pairs-order choice, including after insertions resize the table.
+ local byName,ambiguous,unindexedBook
+ local function indexRecipe(r)
+  if type(r)~='table' or getmetatable(r)~=nil then unindexedBook=true;return end
+  if type(r.profession)~='string' or type(r.name)~='string' then return end
+  local names=byName[r.profession];if not names then names={};byName[r.profession]=names end
+  local outputs=names[r.name];if not outputs then outputs={};names[r.name]=outputs end
+  local link=r.link or ''
+  if type(link)~='string' then outputs.unindexed=true;return end
+  local output=link:match('item:%d+') or false
+  local previous=outputs[output]
+  outputs[output]=previous and previous~=r and ambiguous or r
+ end
+ local function findRecipe(profession,recipe)
+  if not byName then
+   byName={};ambiguous={}
+   for _,r in pairs(record.recipes) do indexRecipe(r) end
+  end
+  if not unindexedBook then
+   local names=byName[profession];local outputs=names and names[recipe.name]
+   if not outputs then return end
+   local existing=outputs[recipe.link:match('item:%d+') or false]
+   if existing~=ambiguous and not outputs.unindexed then return existing end
+  end
+  for _,v in pairs(record.recipes) do
+   if v.profession==profession and v.name==recipe.name and (v.link or ''):match('item:%d+')==recipe.link:match('item:%d+') then return v end
+  end
+ end
  for profession,recipes in pairs(data) do
   if type(profession)=='string' and type(recipes)=='table' and learned[profession] then
    for _,encoded in pairs(recipes) do
@@ -20,7 +51,7 @@ function A:CaptureSkilletRecipes()
       local output=tonumber(recipe.link:match('item:(%d+)'))
       local id=spell or ('skillet:'..profession..':'..recipe.name:sub(1,160)..':'..tostring(output))
       local existing=record.recipes[id]
-      if not existing then for _,v in pairs(record.recipes) do if v.profession==profession and v.name==recipe.name and (v.link or ''):match('item:%d+')==recipe.link:match('item:%d+') then existing=v;break end end end
+      if not existing then existing=findRecipe(profession,recipe) end
       if existing and (not existing.difficulty or existing.skillSource=='Skillet') and recipe.difficulty then
        existing.difficulty=recipe.difficulty;existing.skillSource='Skillet'
       end
@@ -40,7 +71,7 @@ function A:CaptureSkilletRecipes()
         local made=self:Integer(recipe.nummade,1,2000)
         if not made then valid=false else r.outputs={{output,1,made}};r.nummade=1;r.maxmade=made;r.yieldEstimated=made>1 end
        end
-       if valid then record.recipes[id]=r;size=size+1;changed=true end
+       if valid then record.recipes[id]=r;if byName then indexRecipe(r) end;size=size+1;changed=true end
       end
      end
     end

@@ -2,7 +2,7 @@
 ## Title: |cff1784d1ElvUI|r |cff76b8e7Mortoize's|r |cffd7b56dAuctions|r
 ## Notes: Native ElvUI auction house, shopping, posting, market history and bounded ledger for WotLK 3.3.5a.
 ## Author: Mortoize
-## Version: 0.2.4
+## Version: 0.2.5-RC1
 ## X-Part-Of: ElvUI
 ## Dependencies: ElvUI
 ## OptionalDeps: ElvUI_CarboniteRevisited, Skillet, Bagnon_Forever

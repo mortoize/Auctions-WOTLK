@@ -46,7 +46,8 @@ function A:ProfessionProgressChanged()
  if self.ah and panel and (active or (self.view=='Professions' and self.window:IsShown())) then
   if not self.jobs.professionProgress then
    self:Job('professionProgress',function()
-    while A.jobs.bags do A:Yield() end
+    local bags=A.jobs.bags
+    while bags and A.jobs.bags==bags do A:Yield() end
     A:RefreshProfessionProgress()
    end)
   end
@@ -76,7 +77,7 @@ function A:BuildProfessions()
  p.start=edit(p,self:L('Current base skill','Jelenlegi alap skill'),260,0,120,'1')
  p.goalButton=btn(p,'',748,-60,96,function() A:ShowProfessionGoalPicker(p,A:ProfessionRoute(p.route.value)) end)
  p.mode=self:Choice(p,self:L('Material estimate','Anyagbecslés'),390,0,180,{{'stocked',self:L('With reserve','Tartalékkal')},{'expected',self:L('Expected','Becsült')}},'stocked',function() A:RebuildProfessionMaterials() end)
- p.detectButton=btn(p,self:L('Refresh','Frissítés'),580,-20,110,function() A:SnapshotBags(false); A:CaptureSkilletRecipes(); A:CaptureKnownRecipes(); A:LoadProfessionSelection() end)
+ p.detectButton=btn(p,self:L('Refresh','Frissítés'),580,-20,110,function() A:SnapshotBags(false); A:CaptureSkilletRecipes(); A:RequestKnownRecipes(); A:LoadProfessionSelection() end)
  p.start:HookScript('OnEditFocusGained',function(s) p.editingSkill=s:GetText() end)
  p.start:SetScript('OnEnterPressed',function(s) s:ClearFocus() end)
  p.start:HookScript('OnEditFocusLost',function(s)

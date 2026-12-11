@@ -1,3 +1,7 @@
+## 0.2.5-RC1 - 2026-12-11
+
+Keeps active bag jobs progressing fairly, publishes native recipe captures atomically, reuses current-view manual requests, indexes optional Skillet aliases and skips redundant sorting of strictly ordered supported book rows. Public synchronous fallbacks, native view controls and transaction-time stock checks remain intact. RC release of the previously installed performance candidate PerformanceS39_20261211_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.
+
 ## 0.2.4 - 2026-12-09
 
 Stable release of the latest maintained 0.2.3-RC8 candidate, with audited documentation and installer metadata. Original-WotLK APIs, storage ownership, protocols and optional capability contracts are preserved; addon release labels may differ. Required interoperability and product regressions are rerun for this release. Native server/raid/render acceptance is documented separately.

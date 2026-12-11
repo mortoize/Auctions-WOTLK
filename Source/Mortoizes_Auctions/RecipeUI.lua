@@ -132,7 +132,8 @@ function A:RenderRecipePicker()
   else button:Hide() end
  end
  if ready then f.import:Enable() else f.import:Disable() end
- if #(f.catalog[f.profession.value] or {})==0 then f.status:SetText(self:L('Open this profession once to read its recipes.','Nyisd meg egyszer ezt a szakmát a receptek beolvasásához.'))
+ if self.jobs.nativeRecipes then f.status:SetText(self:L('Reading','Olvasás'))
+ elseif #(f.catalog[f.profession.value] or {})==0 then f.status:SetText(self:L('Open this profession once to read its recipes.','Nyisd meg egyszer ezt a szakmát a receptek beolvasásához.'))
  elseif #filtered==0 then f.status:SetText(self:L('No matching recipes.','Nincs találó recept.'))
  else f.status:SetText(self:L('Learned recipes • bags checked live','Megtanult receptek • friss táskakészlet')) end
  self:RenderWorkshop(f)
@@ -140,7 +141,7 @@ end
 function A:ShowRecipePicker(routeId,captured)
  if not captured then
   if self.CaptureSkilletRecipes then self:CaptureSkilletRecipes() end
-  self:CaptureKnownRecipes()
+  self:RequestKnownRecipes()
  end
  local catalog=self:RecipeCatalog()
  local selected=routeId and self:ProfessionRoute(routeId)

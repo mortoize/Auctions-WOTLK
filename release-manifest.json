@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_Auctions",
   "repository": "mortoize/Auctions-WOTLK",
-  "version": "0.2.4",
-  "previous_version": "0.2.3-RC7",
+  "version": "0.2.5-RC1",
+  "previous_version": "0.2.4",
   "roots": [
     "Mortoizes_Auctions",
     "Mortoizes_Auctions_Documentation"
@@ -302,6 +302,51 @@
       "Development",
       "-p",
       "test_design_identity.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_job_progress.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_native_capture.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_manual_recipe_capture.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_skillet_capture.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_recipe_sort.py"
     ]
   ],
   "ci_dependencies": [
@@ -314,7 +359,7 @@
   "dependency_addons": [
     "ElvUI_CarboniteRevisited"
   ],
-  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "release_notes": "Keeps active bag jobs progressing fairly, publishes native recipe captures atomically, reuses current-view manual requests, indexes optional Skillet aliases and skips redundant sorting of strictly ordered supported book rows. Public synchronous fallbacks, native view controls and transaction-time stock checks remain intact. RC release of the previously installed performance candidate PerformanceS39_20261211_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.",
   "previous_local_candidate": "0.2.3-RC2",
   "integration": {
     "required": true,

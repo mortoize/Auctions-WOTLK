@@ -1,3 +1,4 @@
+local nativeTableSort=table.sort
 local A=MortoizesAuctions
 local W=A.BrowseWidgets
 local defaults={showVendorSupplies=true,showBankSupplies=false,showAHSupplies=false,vendorAutobuy=false,
@@ -28,7 +29,7 @@ function A:SortWorkshopRows(rows,mode,reverse)
    end
   else values[row]=row.itemLevel end
  end
- table.sort(rows,function(a,b)
+ local function less(a,b)
   local x,y=values[a],values[b]
   if x~=y then
    if x==nil then return false elseif y==nil then return true end
@@ -38,7 +39,23 @@ function A:SortWorkshopRows(rows,mode,reverse)
   end
   if a.name~=b.name then return a.name<b.name end
   return tostring(a.index)<tostring(b.index)
- end)
+ end
+ -- Catalogs already arrive in descending book order. Check that the entire
+ -- dense plain list is strictly ordered before avoiding a redundant sort.
+ -- Equal keys retain native table.sort's original unstable tie behavior.
+ local sorted=mode=='book' and reverse==true and type(table.sort)=='function' and table.sort==nativeTableSort and getmetatable(rows)==nil
+ if sorted then
+  for i=1,#rows do
+   local row=rows[i]
+   if type(row)~='table' or getmetatable(row)~=nil then sorted=false;break end
+   local value=values[row];local key=row.index;local keyType=type(key)
+   if type(row.name)~='string' or (keyType~='string' and keyType~='number')
+    or (keyType=='number' and (key~=key or key==math.huge or key==-math.huge))
+    or (value~=nil and (type(value)~='number' or value~=value or value==math.huge or value==-math.huge))
+    or (i>1 and not less(rows[i-1],row)) then sorted=false;break end
+  end
+ end
+ if not sorted then table.sort(rows,less) end
  return missing
 end
 function A:RecipeProducer(f,key)
@@ -214,7 +231,7 @@ function A:BuildRecipeTools(f)
  f.rescan=W.button(f,self:L('Rescan','Újraolvasás'),12,-562,88,function()
   local name=GetTradeSkillLine and A:NativeProfessionName(GetTradeSkillLine())
   if name~=f.profession.value or (IsTradeSkillLinked and IsTradeSkillLinked()) then f.status:SetText(A:L('Open your profession to rescan.','Az újraolvasáshoz nyisd meg a szakmádat.'));return end
-  A:ExpandCraftHeaders();A:CaptureKnownRecipes()
+  A:ExpandCraftHeaders();A:RequestKnownRecipes()
  end)
  f.professionLink=W.button(f,self:L('Link profession','Szakmalink'),104,-562,91,function()
   if GetTradeSkillListLink and GetTradeSkillLine and A:NativeProfessionName(GetTradeSkillLine())==f.profession.value and not (IsTradeSkillLinked and IsTradeSkillLinked()) then
