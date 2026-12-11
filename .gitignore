@@ -359,3 +359,11 @@
 !/Development/job_fixture.py
 !/Development/test_job_progress.py
 !/Development/tests/scheduler_before.lua
+
+# PerformanceS40 full native pending admission lifecycle.
+!/Development/test_pending_admission.py
+
+# PerformanceS41 native invoice matching/frozen owned reference.
+!/Development/mail_matching_fixture.py
+!/Development/test_invoice_matching.py
+!/Development/tests/mail_matching_before.lua

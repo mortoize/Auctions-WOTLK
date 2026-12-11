@@ -3,7 +3,7 @@ if not E then return end
 local A = E:NewModule('MortoizesAuctions')
 E.MortoizesAuctions = A
 MortoizesAuctions = A
-A.version = '0.2.5-RC1'
+A.version = '0.2.5-RC2'
 A.title = "|cff76b8e7Mortoize's|r |cffd7b56dAuctions|r"
 A.jobs, A.debugLog = {}, {}
 A.limits = {items=12000, points=120000, markets=12, rows=5000, bins=48000, logs=10000, pending=200, lists=50, listItems=500, rules=2000, characters=64, aggregates=1536, diagnostics=200}

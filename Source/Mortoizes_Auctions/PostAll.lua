@@ -95,7 +95,7 @@ function A:PostAllTick(t)
  if count<t.postAll.expected then return self:FinishTrade('partial',self:L('Bag stock changed during posting.','Feladás közben megváltozott a táskakészlet.')) end
  if count~=t.postAll.expected then return end
  local plan=t.postAll;plan.completed=plan.completed+t.entry.count
- t.entry.state='confirmed';t.entry.updated=self:Now();t.batchComplete=true;self:Changed()
+ self:SetLedgerState(t.entry,'confirmed');t.entry.updated=self:Now();t.batchComplete=true;self:Changed()
  if plan.index==#plan.batches then return self:FinishTrade('confirmed') end
  plan.index=plan.index+1;t.phase='next';t.started=GetTime();self:Dirty()
 end

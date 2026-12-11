@@ -339,6 +339,10 @@
     "Development/tests/skillet_capture_before.lua",
     "Development/recipe_sort_fixture.py",
     "Development/test_recipe_sort.py",
-    "Development/tests/recipe_sort_before.lua"
+    "Development/tests/recipe_sort_before.lua",
+    "Development/test_pending_admission.py",
+    "Development/mail_matching_fixture.py",
+    "Development/test_invoice_matching.py",
+    "Development/tests/mail_matching_before.lua"
   ]
 }

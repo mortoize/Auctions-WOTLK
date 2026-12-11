@@ -132,7 +132,7 @@ function A:FinishTrade(state,reason)
  if not t.entry then
   self.trade=nil;self:Notify(reason or state);self:Dirty();return
  end
- if t.postAll and t.batchComplete then t.entry.sequenceState=state else t.entry.state=state end
+ if t.postAll and t.batchComplete then t.entry.sequenceState=state else self:SetLedgerState(t.entry,state) end
  t.entry.reason=reason; t.entry.updated=self:Now()
  self:Trace('trade',t.kind..':'..state..':'..(reason or ''))
  if t.kind=='buy' and t.entry.kind=='buy' and state=='confirmed' then

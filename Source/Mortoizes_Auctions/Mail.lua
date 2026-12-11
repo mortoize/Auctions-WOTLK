@@ -1,4 +1,102 @@
 local A=MortoizesAuctions
+-- A mail-job-local coarse index; saved financial fields remain the only truth.
+local mailIPairs,mailPairs,mailCharacter,mailRealm,mailUnit=ipairs,pairs,A.Character,GetRealmName,UnitName
+-- Secure status does not prove a query is unhooked. Preserve every native
+-- GetItemInfo call, including secure post-hooks and metadata recovery.
+local function invoiceIndexUsable(owner,index)
+ return owner.db==index.db and owner.db.ledger==index.ledger and
+  ipairs==mailIPairs and owner.Character==mailCharacter and GetRealmName==mailRealm and UnitName==mailUnit and
+  getmetatable(index.ledger)==nil and #index.ledger>=index.n and #index.ledger<=10000
+end
+local function addInvoiceIndex(index,i,row)
+ if type(row)~='table' or getmetatable(row)~=nil then return false end
+ -- Own writers only close invoiced rows. Pending rows remain candidates: native
+ -- trade completion can make them eligible while the mail job is suspended.
+ if row.invoiced~=true and (row.kind=='buy' or row.kind=='bid' or row.kind=='post') then
+  local price=row.price
+  if type(price)~='number' or price~=price or price==math.huge or price==-math.huge then return false end
+  local bucket
+  if row.kind=='post' then bucket=index.sellers
+  else bucket=index.buyers[price];if not bucket then bucket={};index.buyers[price]=bucket end end
+  bucket[#bucket+1]=i
+ end
+ index.n=i;return true
+end
+local function invoiceMatches(owner,g,row)
+ if row.character==owner:Character() and not row.invoiced and (row.state=='confirmed' or row.state=='uncertain' or row.state=='partial') then
+  if g.typ=='buyer' and (row.kind=='buy' or row.kind=='bid') and row.price==g.bid and (not g.key or row.key==g.key) and (not g.count or row.count==g.count) and GetItemInfo(row.link)==g.name then return true
+  elseif g.typ=='seller' and row.kind=='post' and (row.price==0 or row.price>=g.bid) and (row.minBid or 0)<=g.bid and GetItemInfo(row.link)==g.name and (row.posted or 0)>(row.sold or 0) then return true end
+ end
+ return false
+end
+local function scanInvoiceLegacy(owner,g,ledger,from,matched,candidates,build,boundIterator)
+ local iter,state= (boundIterator or ipairs)(ledger)
+ for i,row in iter,state,from do
+  if row.character==owner:Character() and not row.invoiced and (row.state=='confirmed' or row.state=='uncertain' or row.state=='partial') then
+   if g.typ=='buyer' and (row.kind=='buy' or row.kind=='bid') and row.price==g.bid and (not g.key or row.key==g.key) and (not g.count or row.count==g.count) and GetItemInfo(row.link)==g.name then matched=row;candidates=candidates+1
+   elseif g.typ=='seller' and row.kind=='post' and (row.price==0 or row.price>=g.bid) and (row.minBid or 0)<=g.bid and GetItemInfo(row.link)==g.name and (row.posted or 0)>(row.sold or 0) then matched=row;candidates=candidates+1 end
+  end
+  if build and not addInvoiceIndex(build,i,row) then build=nil end
+  if i%128==0 then owner:Yield() end
+ end
+ return matched,candidates,build
+end
+local function scanInvoice(owner,g,index)
+ local matched,candidates=nil,0;local ledger=owner.db.ledger
+ if index and not invoiceIndexUsable(owner,index) then index=false end
+ if not index then
+  local build
+  if index==nil and getmetatable(ledger)==nil and #ledger<=10000 and ipairs==mailIPairs and owner.Character==mailCharacter and GetRealmName==mailRealm and UnitName==mailUnit then
+   build={db=owner.db,ledger=ledger,n=0,buyers={},sellers={}}
+  end
+  matched,candidates,build=scanInvoiceLegacy(owner,g,ledger,0,matched,candidates,build)
+  if build and invoiceIndexUsable(owner,build) and build.n==#ledger then index=build else index=false end
+  return matched,candidates,index
+ end
+ local dense
+ if g.typ=='buyer' then dense=index.buyers[g.bid] else dense=index.sellers end
+ if dense and #dense*2>=#ledger then
+  -- This known lower bound is already dense. Native traversal sees new tails
+  -- itself; defer index extension until a selective query actually needs it.
+  matched,candidates=scanInvoiceLegacy(owner,g,ledger,0,matched,candidates,nil,mailIPairs)
+  if not invoiceIndexUsable(owner,index) then index=false end
+  return matched,candidates,index
+ end
+ local last,cursor,visited=0,1,0
+ while true do
+  if not invoiceIndexUsable(owner,index) then
+   matched,candidates=scanInvoiceLegacy(owner,g,ledger,last,matched,candidates,nil,mailIPairs)
+   return matched,candidates,false
+  end
+  local valid=true
+  while index.n<#ledger do
+   local i=index.n+1
+   if not addInvoiceIndex(index,i,ledger[i]) then valid=false;break end
+   if i%128==0 then owner:Yield() end
+   if not invoiceIndexUsable(owner,index) then valid=false;break end
+  end
+  if not valid then
+   matched,candidates=scanInvoiceLegacy(owner,g,ledger,last,matched,candidates,nil,mailIPairs)
+   return matched,candidates,false
+  end
+  local bucket
+  if g.typ=='buyer' then bucket=index.buyers[g.bid] else bucket=index.sellers end
+  -- A dense bucket provides no useful exclusion. Keep direct traversal rather
+  -- than adding an index/identity dispatch for essentially every source row.
+  if last==0 and bucket and #bucket*2>=#ledger then
+   matched,candidates=scanInvoiceLegacy(owner,g,ledger,0,matched,candidates,nil,mailIPairs)
+   if not invoiceIndexUsable(owner,index) then index=false end
+   return matched,candidates,index
+  end
+  local i=bucket and bucket[cursor]
+  if not i then return matched,candidates,index end
+  cursor=cursor+1;last=i
+  local row=ledger[i]
+  if invoiceMatches(owner,g,row) then matched=row;candidates=candidates+1 end
+  visited=visited+1;if visited%128==0 then owner:Yield() end
+ end
+end
+
 function A:ReadMail()
  if not self.mailOpen then return end
  local n,total=GetInboxNumItems()
@@ -69,6 +167,15 @@ function A:ReadMail()
  end
  if (incomplete or (counts and not completeInbox)) and (self.mailRetries or 0)<5 then self.mailRetries=(self.mailRetries or 0)+1; self.mailDue=GetTime()+1; self.driver:Show() end
  self:Job('mail',function()
+ local candidateIndex;local remaining=0
+ if pairs==mailPairs and getmetatable(self.db.mailMarks)==nil then
+  for fp,g in pairs(groups) do
+   local mark=self.db.mailMarks[fp]
+   if mark and (type(mark)~='table' or getmetatable(mark)~=nil or type(mark.seen)~='number') then remaining=0;break end
+   remaining=remaining+math.max(0,g.n-(mark and mark.seen or 0));if remaining>=8 then break end
+  end
+ end
+ if remaining<8 then candidateIndex=false end
  local markIndex=0
  for _,fp in ipairs(self:Keys(self.db.mailMarks)) do
   local mark=self.db.mailMarks[fp]
@@ -86,16 +193,28 @@ function A:ReadMail()
   -- Identical invoice sets are a multiset. Across sessions an indistinguishable replacement
   -- cannot be proved new: retain the high-water multiplicity rather than invent a sale.
   for occurrence=mark.seen+1,g.n do
-   local matched,candidates=nil,0
-   for i,r in ipairs(self.db.ledger) do
-    if r.character==self:Character() and not r.invoiced and (r.state=='confirmed' or r.state=='uncertain' or r.state=='partial') then
-     if g.typ=='buyer' and (r.kind=='buy' or r.kind=='bid') and r.price==g.bid and (not g.key or r.key==g.key) and (not g.count or r.count==g.count) and GetItemInfo(r.link)==g.name then matched=r; candidates=candidates+1
-     elseif g.typ=='seller' and r.kind=='post' and (r.price==0 or r.price>=g.bid) and (r.minBid or 0)<=g.bid and GetItemInfo(r.link)==g.name and (r.posted or 0)>(r.sold or 0) then matched=r; candidates=candidates+1 end
+   local matched,candidates;local directDense
+   if candidateIndex and invoiceIndexUsable(self,candidateIndex) then
+    local bucket
+    if g.typ=='buyer' then bucket=candidateIndex.buyers[g.bid] else bucket=candidateIndex.sellers end
+    directDense=bucket and #bucket*2>=#self.db.ledger
+   end
+   if candidateIndex==false or directDense then
+    -- Dense/small/unsupported jobs keep the native direct traversal.
+    matched,candidates=nil,0
+    for i,r in ipairs(self.db.ledger) do
+     if r.character==self:Character() and not r.invoiced and (r.state=='confirmed' or r.state=='uncertain' or r.state=='partial') then
+      if g.typ=='buyer' and (r.kind=='buy' or r.kind=='bid') and r.price==g.bid and (not g.key or r.key==g.key) and (not g.count or r.count==g.count) and GetItemInfo(r.link)==g.name then matched=r; candidates=candidates+1
+      elseif g.typ=='seller' and r.kind=='post' and (r.price==0 or r.price>=g.bid) and (r.minBid or 0)<=g.bid and GetItemInfo(r.link)==g.name and (r.posted or 0)>(r.sold or 0) then matched=r; candidates=candidates+1 end
+     end
+     if i%128==0 then self:Yield() end
     end
-    if i%128==0 then self:Yield() end
+    if directDense and not invoiceIndexUsable(self,candidateIndex) then candidateIndex=false end
+   else
+    matched,candidates,candidateIndex=scanInvoice(self,g,candidateIndex)
    end
    if g.typ=='buyer' and candidates==1 then
-    matched.invoiced=true; matched.deliveredAt=now; matched.state='confirmed'
+    matched.invoiced=true; matched.deliveredAt=now; self:SetLedgerState(matched,'confirmed')
     if matched.kind=='bid' then matched.kind='buy'; matched.bidWon=true end
    else
     local ambiguous=g.typ=='buyer' and candidates>1

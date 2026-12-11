@@ -1,4 +1,34 @@
 local A=MortoizesAuctions
+-- One RAM-only count for the currently owned ledger. Native state writers below
+-- invalidate it before handing control to another consumer. Unknown iterators
+-- and legacy/metatable/sparse records keep the original live scan.
+local ledgerIPairs=ipairs
+local pendingDB,pendingLedger,pendingCount,pendingLength
+local function clearPendingCount()
+ pendingDB,pendingLedger,pendingCount,pendingLength=nil,nil,nil,nil
+end
+function A:InvalidateLedgerPending()
+ clearPendingCount()
+end
+function A:SetLedgerState(row,state)
+ local before=row.state
+ row.state=state
+ if (before=='pending')~=(state=='pending') then clearPendingCount() end
+end
+local function countPending(self)
+ local ledger=self.db.ledger;local n=#ledger
+ if pendingDB==self.db and pendingLedger==ledger and pendingLength==n and ipairs==ledgerIPairs then return pendingCount end
+ clearPendingCount()
+ local count,visited=0,0
+ local plain=ipairs==ledgerIPairs and getmetatable(self.db)==nil and getmetatable(ledger)==nil
+ for i,row in ipairs(ledger) do
+  if row.state=='pending' then count=count+1 end
+  visited=i
+  if getmetatable(row)~=nil then plain=false end
+ end
+ if plain and visited==n then pendingDB,pendingLedger,pendingCount,pendingLength=self.db,ledger,count,n end
+ return count
+end
 -- Earlier versions kept exact means for the two most recent complete observations.
 -- Only attach a legacy mean to the day it actually described.
 local function restoreDailyMeans(it)
@@ -26,6 +56,7 @@ function A:InitStorage()
  db.settings.bidDiscount=self:Integer(db.settings.bidDiscount,0,99) or self.defaults.bidDiscount
  db.serial=tonumber(db.serial) or 0
  self.db=db; MortoizesAuctionsDB=db
+ self:InvalidateLedgerPending()
  self.itemCount,self.pointCount=0,0
  for _,m in pairs(db.markets) do for _,it in pairs(m.items or {}) do restoreDailyMeans(it); self.itemCount=self.itemCount+1; self.pointCount=self.pointCount+#(it.days or {}) end end
  -- Legacy row counters had neither an observation time nor a verified recipient.
@@ -94,12 +125,15 @@ function A:BrowseHistory(key,marketKey)
 end
 function A:NewEntry(kind,fields)
  if #self.db.ledger>=self.limits.logs then self:Maintain(); return nil,'ledger-limit' end
- local pending=0; for _,r in ipairs(self.db.ledger) do if r.state=='pending' then pending=pending+1 end end
+ local pending=countPending(self)
  if pending>=self.limits.pending then return nil,'pending-limit' end
  self.db.serial=self.db.serial+1
  local r={id=self.db.serial,kind=kind,state='pending',at=self:Now(),character=self:Character(),market=self.marketKey or self:MarketKey()}
  for k,v in pairs(fields or {}) do r[k]=v end
  self.db.ledger[#self.db.ledger+1]=r
+ if pendingDB==self.db and pendingLedger==self.db.ledger and #pendingLedger==pendingLength+1 then
+  pendingLength=pendingLength+1;pendingCount=pendingCount+(r.state=='pending' and 1 or 0)
+ else clearPendingCount() end
  self:Changed()
  return r
 end
@@ -143,10 +177,10 @@ function A:Maintain()
   while i<=#A.db.ledger do
    while A.jobs.mail do A:Yield() end
    local r=A.db.ledger[i]
-   if r.state=='pending' and now-r.at>40*86400 then r.state='uncertain' end
+   if r.state=='pending' and now-r.at>40*86400 then A:SetLedgerState(r,'uncertain') end
    if r.state~='pending' and now-r.at>A.db.settings.ledgerDays*86400 then
     -- Aggregate + source removal are one non-yielding operation. Swap-delete avoids front-shifting.
-    if A:Aggregate(r) then local n=#A.db.ledger; A.db.ledger[i]=A.db.ledger[n]; A.db.ledger[n]=nil; removed=removed+1 else i=i+1 end
+    if A:Aggregate(r) then local n=#A.db.ledger; A.db.ledger[i]=A.db.ledger[n]; A.db.ledger[n]=nil; A:InvalidateLedgerPending(); removed=removed+1 else i=i+1 end
    else i=i+1 end
    A:Yield()
   end
@@ -160,7 +194,7 @@ function A:Purge(which)
  if which=='cache' then self.results={}; self.selected=nil; self.plan=nil; self.listResults=nil; self.paused=nil; self.readyBuy=nil
  elseif which=='market' then local m=self:Market(false); if m then for _,it in pairs(m.items) do self.itemCount=self.itemCount-1; self.pointCount=self.pointCount-#it.days end end; self.db.markets[self.marketKey or self:MarketKey()]=nil
  elseif which=='history' then self.db.markets={}; self.itemCount=0; self.pointCount=0
- elseif which=='ledger' then self.db.ledger={}; self.db.summaries={} -- mail dedup marks intentionally survive manual ledger clearing.
+ elseif which=='ledger' then self.db.ledger={}; self.db.summaries={}; self:InvalidateLedgerPending() -- mail dedup marks intentionally survive manual ledger clearing.
  end
  self.marketView=nil; self.ledgerView=nil; self:Changed()
 end
