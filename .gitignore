@@ -367,3 +367,7 @@
 !/Development/mail_matching_fixture.py
 !/Development/test_invoice_matching.py
 !/Development/tests/mail_matching_before.lua
+
+# Mandatory shared Lua 5.1/LuaJIT compatibility checks.
+!/Development/lua_compat.py
+!/Development/test_lua_compat.py
