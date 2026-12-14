@@ -1,3 +1,7 @@
+## 0.2.5-RC3 - 2026-12-14
+
+Adds mandatory Lua 5.1 and LuaJIT 2.1 compiler checks for installer Lua and inline XML scripts, with separate per-function constant budgets and required compiler backends. Existing gameplay behavior, data ownership and runtime compatibility contracts are preserved. This release carries the accepted compatibility task's build safeguards; no new native raid/server or quantitative performance acceptance is claimed.
+
 ## 0.2.5-RC2 - 2026-12-11
 
 Indexes native pending-ledger admission and request-local invoice matching while preserving all pending states, append/yield freshness, transaction ownership and the complete buyer/seller result. Native GetItemInfo calls remain unchanged; dense/unsupported input retains the original scan path. RC release of the previously installed performance candidate PerformanceS41_20261211_1. The user reports that all installed changes look good in game after the S53 deployment. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.
