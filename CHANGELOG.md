@@ -269,3 +269,8 @@ Collection audit repairs and install-only runtime packaging. Data ownership and 
 Bounded content-based numeric route-count decoding; original costs/stock/choices and errors preserved.
 
 `python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.
+
+
+## 0.2.6-RC2
+
+Accepted first-pass Lua 5.1/LuaJIT behavior is unchanged. Refresh installer download links and accepted-state release metadata; previous immutable RC package is retained.

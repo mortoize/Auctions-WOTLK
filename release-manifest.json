@@ -1,7 +1,7 @@
 {
   "addon": "Mortoizes_Auctions",
   "repository": "mortoize/Auctions-WOTLK",
-  "version": "0.2.6-RC1",
+  "version": "0.2.6-RC2",
   "previous_version": "0.2.5-RC3",
   "roots": [
     "Mortoizes_Auctions",
@@ -377,7 +377,7 @@
   "dependency_addons": [
     "ElvUI_CarboniteRevisited"
   ],
-  "release_notes": "Bounded lazy content-based numeric route-count decoding; original costs/stock/choices and errors preserved. Both Lua5.1 and LuaJIT supported; candidate native acceptance pending.",
+  "release_notes": "Bounded lazy content-based numeric route-count decoding; original costs/stock/choices and errors preserved. Both Lua5.1 and LuaJIT supported; User accepted normal operation; no quantified FPS/full classical-client acceptance claimed. Installer links and accepted-state documentation refreshed.",
   "previous_local_candidate": "0.2.3-RC2",
   "integration": {
     "required": true,
