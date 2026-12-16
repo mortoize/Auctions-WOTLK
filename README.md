@@ -1,5 +1,7 @@
 <div align="center">
 
+Development candidate **0.2.6-RC1**: Bounded content-based numeric route-count decoding; original costs/stock/choices and errors preserved. Native client acceptance pending.
+
 # Mortoize's Auctions
 
 [![CI](https://github.com/mortoize/Auctions-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/Auctions-WOTLK/actions/workflows/ci.yml) [![RC release](https://img.shields.io/github/v/release/mortoize/Auctions-WOTLK?include_prereleases&sort=semver&label=release&style=flat)](https://github.com/mortoize/Auctions-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
@@ -41,7 +43,7 @@
 <!-- installer-download:start -->
 **Download the installable RC ZIP:** [Auctions-WOTLK-0.2.5-RC3.zip](https://github.com/mortoize/Auctions-WOTLK/releases/download/v0.2.5-RC3/Auctions-WOTLK-0.2.5-RC3.zip)
 
-Current candidate: **0.2.5-RC3** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/Auctions-WOTLK/releases/tag/v0.2.5-RC3). Use the installer ZIP; GitHub's automatic source archive is for development.
+Latest published installer: **0.2.5-RC3** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/Auctions-WOTLK/releases/tag/v0.2.5-RC3). Use the installer ZIP; GitHub's automatic source archive is for development.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

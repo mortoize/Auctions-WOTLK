@@ -106,3 +106,9 @@ PerformanceS41 B18 test_invoice_matching.py exercises the actual full TOC and ex
 Fewer than8new invoice occurrences keep native direct traversal to avoid index setup on small jobs. Dense candidate buckets also use inline native traversal, with deferred tail indexing; sparse buckets keep ordered positions. Handover/append/PostAll cases deliberately use10occurrences and sparse ledgers, so they exercise the indexed branch. Protected-false dynamic price getters prove the unsupported-row fallback. Work counters/hooks attach to the mail coroutine, not just its dispatcher. Exact financial books, intermediate lookup context, callback order/count and metadata recovery remain primary.
 
 Required compiler compatibility: the exact installer payload and inline XML scripts are checked by both pinned Lupa Lua 5.1 and LuaJIT 2.1 backends. Missing backends fail validation. Every LuaJIT function has a separate GC/numeric constant budget of 32768. Run `python -B -m unittest discover -s Development -p test_lua_compat.py` for the focused publisher regression. Native acceptance on both game clients remains separate.
+
+## 0.2.6-RC1 development candidate
+
+Bounded content-based numeric route-count decoding; original costs/stock/choices and errors preserved.
+
+`python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.

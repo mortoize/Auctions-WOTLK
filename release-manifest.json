@@ -1,8 +1,8 @@
 {
   "addon": "Mortoizes_Auctions",
   "repository": "mortoize/Auctions-WOTLK",
-  "version": "0.2.5-RC3",
-  "previous_version": "0.2.5-RC2",
+  "version": "0.2.6-RC1",
+  "previous_version": "0.2.5-RC3",
   "roots": [
     "Mortoizes_Auctions",
     "Mortoizes_Auctions_Documentation"
@@ -362,6 +362,9 @@
       "Development",
       "-p",
       "test_lua_compat.py"
+    ],
+    [
+      "Development/test_luajit_runtime.py"
     ]
   ],
   "ci_dependencies": [
@@ -374,7 +377,7 @@
   "dependency_addons": [
     "ElvUI_CarboniteRevisited"
   ],
-  "release_notes": "Adds mandatory Lua 5.1 and LuaJIT 2.1 compiler checks for installer Lua and inline XML scripts, with separate per-function constant budgets and required compiler backends. Existing gameplay behavior, data ownership and runtime compatibility contracts are preserved. This release carries the accepted compatibility task's build safeguards; no new native raid/server or quantitative performance acceptance is claimed.",
+  "release_notes": "Bounded content-based numeric route-count decoding; original costs/stock/choices and errors preserved. Both Lua5.1 and LuaJIT supported; candidate native acceptance pending.",
   "previous_local_candidate": "0.2.3-RC2",
   "integration": {
     "required": true,

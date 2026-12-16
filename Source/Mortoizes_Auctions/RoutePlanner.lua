@@ -57,10 +57,30 @@ function A:RouteSteps(route,choices)
  return steps
 end
 
+-- Packed route strings are immutable content keys, not route identities.
+-- At most32 x8192 input bytes; no SavedVariables or stale choice/stock cache.
+local castCache,castKeys,castNext={},{},1
+local function counts(text)
+ local entry=castCache[text]
+ if not entry then
+  entry={{},{}};local i=0
+  for expected,stocked in text:gmatch('(%d+):(%d+)')do
+   i=i+1;entry[1][i]=tonumber(expected);entry[2][i]=tonumber(stocked)
+  end
+  local old=castKeys[castNext];if old then castCache[old]=nil end
+  castCache[text]=entry;castKeys[castNext]=text;castNext=castNext%32+1
+ end
+ return entry
+end
 local function casts(route,step,skill,mode,primary)
  local key=step.spell.id..'/'..step['end']
  local packed=(primary and route.primaryCounts[key]) or route.detourCounts[key]
  local offset=skill-packed[1]
+ if type(packed[2])=='string'and #packed[2]<=8192 and type(offset)=='number'and offset>=0 and offset%1==0 then
+  local value=counts(packed[2])[mode=='expected'and 1 or 2][offset+1]
+  if value~=nil then return value end
+  error('Missing route craft count')
+ end
  for expected,stocked in packed[2]:gmatch('(%d+):(%d+)') do
   if offset==0 then return tonumber(mode=='expected' and expected or stocked) end
   offset=offset-1

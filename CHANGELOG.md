@@ -263,3 +263,9 @@ Moved existing development tests and helpers beside Source, retained compatibili
 ## 0.2.0-beta60 — 2026-11-30
 
 Collection audit repairs and install-only runtime packaging. Data ownership and prior archives preserved; see the collection repair report for exact behavior and verification.
+
+## 0.2.6-RC1 development candidate
+
+Bounded content-based numeric route-count decoding; original costs/stock/choices and errors preserved.
+
+`python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.
