@@ -58,26 +58,29 @@ function A:RouteSteps(route,choices)
 end
 
 -- Packed route strings are immutable content keys, not route identities.
--- At most32 x8192 input bytes; no SavedVariables or stale choice/stock cache.
+-- At most128 x2048 input bytes; decode only the prefix actually requested.
 local castCache,castKeys,castNext={},{},1
-local function counts(text)
+local function counts(text,wanted,which)
  local entry=castCache[text]
  if not entry then
-  entry={{},{}};local i=0
-  for expected,stocked in text:gmatch('(%d+):(%d+)')do
-   i=i+1;entry[1][i]=tonumber(expected);entry[2][i]=tonumber(stocked)
-  end
+  entry={{},{},count=0,next=text:gmatch('(%d+):(%d+)')}
   local old=castKeys[castNext];if old then castCache[old]=nil end
-  castCache[text]=entry;castKeys[castNext]=text;castNext=castNext%32+1
+  castCache[text]=entry;castKeys[castNext]=text;castNext=castNext%128+1
  end
- return entry
+ while entry.count<wanted and not entry.done do
+  local expected,stocked=entry.next()
+  if not expected then entry.done=true;break end
+  local i=entry.count+1;entry.count=i
+  entry[1][i]=tonumber(expected);entry[2][i]=tonumber(stocked)
+ end
+ return entry[which][wanted]
 end
 local function casts(route,step,skill,mode,primary)
  local key=step.spell.id..'/'..step['end']
  local packed=(primary and route.primaryCounts[key]) or route.detourCounts[key]
  local offset=skill-packed[1]
- if type(packed[2])=='string'and #packed[2]<=8192 and type(offset)=='number'and offset>=0 and offset%1==0 then
-  local value=counts(packed[2])[mode=='expected'and 1 or 2][offset+1]
+ if type(packed[2])=='string'and #packed[2]<=2048 and type(offset)=='number'and offset>=0 and offset%1==0 then
+  local value=counts(packed[2],offset+1,mode=='expected'and 1 or 2)
   if value~=nil then return value end
   error('Missing route craft count')
  end
