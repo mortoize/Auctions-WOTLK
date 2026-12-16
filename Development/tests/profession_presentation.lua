@@ -105,7 +105,7 @@ ok(f:GetParent()==left and left==A.liveProfessionFrame and closed==0,'drag and p
 -- Opening settings must suspend presentation without closing the active spell API.
 local config=CreateFrame('Frame',nil,UIParent);config:Hide()
 E.Libs={AceConfigDialog={OpenFrames={}}}
-function E:ToggleOptionsUI(path)
+function E:MortoizeOpenOptions(path)
  eq(path,'mortoizesAuctions,workshop','native configuration path')
  self.GUIFrame=config;self.Libs.AceConfigDialog.OpenFrames.ElvUI={frame=config};config:Show()
 end

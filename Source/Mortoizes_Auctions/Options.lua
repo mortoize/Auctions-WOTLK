@@ -91,7 +91,7 @@ local plugin=LibStub and LibStub('LibElvUIPlugin-1.0',true)
 if plugin then plugin:RegisterPlugin('Mortoizes_Auctions',function() A:InsertOptions() end) end
 local loader=CreateFrame('Frame'); loader:RegisterEvent('ADDON_LOADED')
 loader:SetScript('OnEvent',function(_,_,name)
- if name=='ElvUI_OptionsUI' then A:InsertOptions()
+ if name=='ElvUI_Options' then A:InsertOptions()
  elseif name=='Blizzard_AuctionUI' then A:InstallAuctionHost(); if A.ah then A:ShowWindow('Buy') end end
 end)
 E:RegisterModule('MortoizesAuctions',function() A:Initialize() end)

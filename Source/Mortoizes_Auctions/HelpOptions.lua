@@ -32,7 +32,7 @@ function A:OpenHelp(topic)
  if InCombatLockdown and InCombatLockdown() then self.pendingHelp=true;return false end
  self.pendingHelp=nil
  local dialog=E.Libs and E.Libs.AceConfigDialog
- if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) and E.ToggleOptionsUI then E:ToggleOptionsUI() end
+ if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) and E.MortoizeOpenOptions then E:MortoizeOpenOptions() end
  self:InsertOptions();selectTopic();return true
 end
 local events=CreateFrame('Frame');events:RegisterEvent('PLAYER_REGEN_ENABLED')

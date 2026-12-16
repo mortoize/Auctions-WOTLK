@@ -291,7 +291,7 @@ function A:BuildData()
  button(p,self:L('Run maintenance','Karbantartás indítása'),7,-156,258,function() A:Maintain() end)
  local actions={{'cache','Clear search cache','Keresési cache ürítése'},{'market','Clear current market','Aktuális piac ürítése'},{'history','Clear all market history','Minden piaci adat ürítése'},{'ledger','Clear ledger and summaries','Napló és összesítések törlése'}}
  for i,x in ipairs(actions) do local kind=x[1]; button(p,self:L(x[2],x[3]),8,-156-i*33,344,function() A:Purge(kind) end) end
- button(p,self:L('ElvUI settings','ElvUI beállítások'),387,-189,258,function() E:ToggleOptionsUI() end)
+ button(p,self:L('ElvUI settings','ElvUI beállítások'),387,-189,258,function() E:MortoizeOpenOptions() end)
  p.log=text(p,'',387,-238,439); p.log:SetHeight(230); p.log:SetJustifyV('TOP')
 end
 function A:CachedView(kind,filter)

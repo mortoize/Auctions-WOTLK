@@ -6,7 +6,7 @@ local function text(en,hu) return A:L(en,hu) end
 local function openOptions()
  if InCombatLockdown and InCombatLockdown() then return end
  local dialog=E.Libs and E.Libs.AceConfigDialog
- if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) and E.ToggleOptionsUI then E:ToggleOptionsUI() end
+ if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) and E.MortoizeOpenOptions then E:MortoizeOpenOptions() end
  A:InsertOptions();dialog=E.Libs and E.Libs.AceConfigDialog
  if dialog and dialog.SelectGroup then dialog:SelectGroup('ElvUI','mortoizesAuctions','disenchant') end
 end

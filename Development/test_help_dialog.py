@@ -3,7 +3,7 @@ from pathlib import Path
 import hashlib,json,zipfile
 from run_tests import runtime, TESTS, ROOT
 
-LIB=Path(r'E:\world of warcraft 3.3.5a hd\Interface\AddOns\ElvUI_OptionsUI\Libraries\Ace3')
+LIB=Path(r'E:\world of warcraft 3.3.5a hd\Interface\AddOns\ElvUI_Options\Libraries\Ace3')
 
 def verify():
     vm,_=runtime()

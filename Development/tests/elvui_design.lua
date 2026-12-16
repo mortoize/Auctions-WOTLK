@@ -2,7 +2,7 @@ local A=MortoizesAuctions;local E=ElvUI[1];local checks=0
 local function check(v,label) assert(v,label);checks=checks+1 end
 local opened,selected=0
 E.Libs.AceConfigDialog={OpenFrames={},SelectGroup=function(_,...) selected={...} end}
-function E:ToggleOptionsUI() opened=opened+1;self.Libs.AceConfigDialog.OpenFrames.ElvUI={} end
+function E:MortoizeOpenOptions() opened=opened+1;self.Libs.AceConfigDialog.OpenFrames.ElvUI={} end
 A:InsertOptions();TEST_REGISTRY:ValidateOptionsTable(E.Options.args.mortoizesAuctions,'Auctions')
 local help=E.Options.args.mortoizesAuctions.args.help
 check(help.childGroups=='tree' and not help.args.topic,'chapter tree uses native EC groups')
@@ -31,7 +31,7 @@ COMBAT=false
 for _,f in ipairs(FRAMES) do if f.registered and f.registered.PLAYER_REGEN_ENABLED and f.scripts.OnEvent then f.scripts.OnEvent(f,'PLAYER_REGEN_ENABLED') end end
 check(not A.pendingHelp and selected[4]=='disenchant','combat exit preserves requested help chapter')
 local dialog=E.Libs.AceConfigDialog;E.Libs.AceConfigDialog=nil
-function E:ToggleOptionsUI() opened=opened+1;self.Libs.AceConfigDialog=dialog end
+function E:MortoizeOpenOptions() opened=opened+1;self.Libs.AceConfigDialog=dialog end
 check(A:OpenHelp('start'),'load-on-demand EC opens the reader')
 local f=CreateFrame('Frame',nil,UIParent);A:UIFrame(f)
 local b=A:CreateButton(f,'Test',8,-8,160,function() end)

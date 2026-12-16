@@ -167,7 +167,7 @@ function E:NewModule() return {} end
 function E:GetModule() return Skins end
 function E:RegisterModule(name,fn) INIT=fn end
 function E:Print(s) LASTMESSAGE=s end
-function E:ToggleOptionsUI() CALLS.options=true end
+function E:MortoizeOpenOptions() CALLS.options=true end
 ElvUI={E}
 function LibStub(name) if name=='LibElvUIPlugin-1.0' then return {RegisterPlugin=function(_,name,fn) PLUGIN=fn end} end end
 function drain()

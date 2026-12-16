@@ -3,7 +3,7 @@ local E=ElvUI[1]
 function A:OpenAuctionsOptions(page)
  if InCombatLockdown() then return end
  local dialog=E.Libs and E.Libs.AceConfigDialog
- if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) and E.ToggleOptionsUI then E:ToggleOptionsUI() end
+ if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) and E.MortoizeOpenOptions then E:MortoizeOpenOptions() end
  dialog=E.Libs and E.Libs.AceConfigDialog
  if dialog and dialog.SelectGroup then dialog:SelectGroup('ElvUI','mortoizesAuctions',page or 'layout') end
 end
