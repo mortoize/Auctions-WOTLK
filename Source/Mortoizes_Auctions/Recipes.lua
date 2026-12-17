@@ -539,6 +539,7 @@ function A:CraftCostForItem(key)
 end
 function A:CraftCostText(cost)
  if not cost then return self:L('No item cost estimate','Nincs tárgyköltség-becslés'),'' end
+ if cost.missing>0 and cost.total==0 then return self:L('Materials: missing prices: ','Alapanyag: hiányzó árak: ')..cost.missing,self:L('Craft cost unknown; no priced materials','A craft költsége ismeretlen; nincs beárazott alapanyag')end
  if cost.missing>0 then return self:L('Materials: missing prices: ','Alapanyag: hiányzó árak: ')..cost.missing,self:L('Known subtotal / craft: ','Ismert részösszeg / craft: ')..self:Money(cost.total) end
  local range=self:Money(math.ceil(cost.unitLow))
  if cost.unitHigh~=cost.unitLow then range=range..' – '..self:Money(math.ceil(cost.unitHigh)) end
@@ -557,7 +558,9 @@ function A:AddCraftCostTooltip(tip,key)
  tip:AddLine(self:L('Craft or buy • ','Craft vagy vétel • ')..cost.recipe.name,1,.82,0)
  tip:AddLine(first,.9,.9,.9,true);tip:AddLine(second,.9,.9,.9,true)
  tip:AddLine(self:L('Cached AH estimate; oldest price: ','Mentett AH-becslés; legrégebbi ár: ')..math.floor((self:Now()-cost.oldest)/60)..self:L(' min',' perc')..(cost.partial and self:L('; partial sample','; részleges minta') or ''),.6,.7,.8,true)
- local markets=self:Keys(cost.markets);table.sort(markets)
- tip:AddLine(self:L('Price cache: ','Árcache: ')..table.concat(markets,', '),.6,.7,.8,true)
+ if self.db.settings.itemTooltipDetail~='compact'then
+  local markets=self:Keys(cost.markets);table.sort(markets)
+  tip:AddLine(self:L('Price cache: ','Árcache: ')..table.concat(markets,', '),.6,.7,.8,true)
+ end
  tip:AddLine(self:L('Gross materials, including owned stock. No procs, cooldown or vendor discounts.','Teljes alapanyagérték, saját készlettel együtt. Proc, cooldown és vendorár-kedvezmény nélkül.'),.6,.7,.8,true)
 end

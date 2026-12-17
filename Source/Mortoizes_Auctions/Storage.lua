@@ -43,10 +43,12 @@ local function restoreDailyMeans(it)
 end
 function A:InitStorage()
  local db=MortoizesAuctionsDB
+ local existing=type(db)=='table'and next(db)~=nil
  if type(db)~='table' then db={} end
  if db.schema and db.schema~=1 then error('Mortoizes Auctions: unsupported database version; data was not reset.') end
  db.schema=1
  for _,k in ipairs({'settings','markets','ledger','summaries','searches','lists','rules','groups','characters','mailMarks'}) do if type(db[k])~='table' then db[k]={} end end
+ if db.settings.itemTooltipDetail==nil then db.settings.itemTooltipDetail=existing and 'verbose' or 'compact' end
  for k,v in pairs(self.defaults) do if db.settings[k]==nil then db.settings[k]=v end end
  db.settings.days=self:Integer(db.settings.days,7,90) or 30
  db.settings.staleDays=self:Integer(db.settings.staleDays,30,180) or 90

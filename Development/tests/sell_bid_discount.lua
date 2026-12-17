@@ -6,9 +6,9 @@ local function eq(actual,expected,message)
  assert(actual==expected,(message or '')..' expected '..tostring(expected)..' got '..tostring(actual))
  n=n+1
 end
-local info={'mortoizesAuctions','bidDiscount'}
+local info={'mortoizesAuctions','marketSettings','bidDiscount'}
 A:InsertOptions()
-local option=ElvUI[1].Options.args.mortoizesAuctions.args.bidDiscount
+local option=ElvUI[1].Options.args.mortoizesAuctions.args.marketSettings.args.bidDiscount
 eq(option.get(info),10,'adds default to existing settings')
 eq(A.db.settings.undercut,200,'market undercut remains independent')
 option.set(info,0);A:InitStorage();eq(option.get(info),0,'zero survives reload')

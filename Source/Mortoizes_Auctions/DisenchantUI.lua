@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 local function __m(value) local L=_G["Mortoizes_Auctions_DocumentationLocale"];return L and L:Source(value)or value end
 local A=MortoizesAuctions
 local E=ElvUI[1]
@@ -8,7 +17,7 @@ local function openOptions()
  local dialog=E.Libs and E.Libs.AceConfigDialog
  if not (dialog and dialog.OpenFrames and dialog.OpenFrames.ElvUI) and E.MortoizeOpenOptions then E:MortoizeOpenOptions() end
  A:InsertOptions();dialog=E.Libs and E.Libs.AceConfigDialog
- if dialog and dialog.SelectGroup then dialog:SelectGroup('ElvUI','mortoizesAuctions','disenchant') end
+ if dialog and dialog.SelectGroup then MortoizeSelectGroup(dialog, 'ElvUI','mortoizesAuctions','disenchant') end
 end
 function A:DEYieldText(row)
  local lines={};if not row or not row.data then return '' end

@@ -28,7 +28,7 @@ ok(not A.ah and not A.window:IsShown(),'native close cleans runtime state')
 -- Reverse event order: AUCTION_HOUSE_SHOW can arrive before the LoD host is shown.
 A:Event('AUCTION_HOUSE_SHOW'); AuctionFrame:Show(); drain()
 ok(A.window:GetParent()==AuctionFrame and A.window:IsShown(),'reverse opening order')
-local option=ElvUI[1].Options.args.mortoizesAuctions.args.scale
+local option=ElvUI[1].Options.args.mortoizesAuctions.args.marketSettings.args.scale
 option.set(nil,.8); ok(AuctionFrame.scale==.8 and A.window.scale==1,'settings scale host, not two windows')
 ok(not ElvUI[1].Options.args.mortoizesAuctions.args.autoOpen,'old optional-popup behavior removed')
 return checks

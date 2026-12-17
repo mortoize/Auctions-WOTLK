@@ -73,6 +73,7 @@ function A:InsertOptions()
   if E.Config_CloseWindow then E:Config_CloseWindow() end
   A:ShowQueueSupplies()
  end}
+ tips.itemTooltipDetail={type='select',order=0,width='full',name=self:L('Item tooltip detail','Item-tooltip részletessége'),values={compact=self:L('Compact saved summary','Tömör mentett összesítés'),verbose=self:L('Detailed character list','Részletes karakterlista')},get=get,set=function(info,v)if v=='compact'or v=='verbose'then set(info,v)end end}
  toggle(tips,'showRecipeTooltip',1,'Detailed recipe tooltips','Részletes receptbuborékok')
  toggle(tips,'workshopTooltips',2,'Workshop data in item tooltips','Szakmaadatok a tárgyak buboréksúgójában')
  toggle(tips,'showRecipeNotes',3,'Show personal notes','Saját jegyzetek')
@@ -85,7 +86,15 @@ function A:InsertOptions()
  args.disenchant=self:BuildDEOptions()
  args.layout=self:BuildLayoutOptions()
  self:RegisterInputWidgets()
- E.Options.args.mortoizesAuctions=self:StyleInputOptions({type='group',order=97,name=self.title,args=args})
+ local function section(key,order,en,hu,keys)
+  local values={};for _,id in ipairs(keys)do values[id]=args[id];args[id]=nil end
+  args[key]={type='group',order=order,name=self:L(en,hu),args=values}
+ end
+ section('general',0,'General','Általános',{'intro','language','professionGuide','professionRefreshMinutes','skilletRecipe','skilletQueue'})
+ section('marketSettings',1,'Auction settings','Aukciós beállítások',{'market','scale','bidDiscount','scanMode'})
+ section('storage',2,'Retained data','Megőrzött adatok',{'days','staleDays','ledgerDays','months','budget','clean'})
+ section('tooltipSettings',3,'Tooltips','Tooltip',{'tooltip'})
+ E.Options.args.mortoizesAuctions=self:StyleInputOptions({type='group',childGroups='tree',order=97,name=self.title,args=args})
 end
 local plugin=LibStub and LibStub('LibElvUIPlugin-1.0',true)
 if plugin then plugin:RegisterPlugin('Mortoizes_Auctions',function() A:InsertOptions() end) end

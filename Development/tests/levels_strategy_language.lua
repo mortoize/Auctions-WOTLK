@@ -18,7 +18,7 @@ A:AutoPriceSell(true,'manual'); sell.buy:SetText('12.34'); A:AutoPriceSell(false
 eq(A.mainTabs.Buy.caption,LANGUAGE=='huHU' and 'Vásárlás' or 'Buy'); eq(A.languageChoice,nil,'language remains in ElvUI settings')
 eq(sell.strategy:Entries()[3][2],LANGUAGE=='huHU' and 'Súlyozott átlag' or 'Weighted average')
 A:InsertOptions()
-eq(ElvUI[1].Options.args.mortoizesAuctions.args.bidDiscount.name,A:L('Starting bid discount (%)','Kezdőlicit engedménye (%)'))
+eq(ElvUI[1].Options.args.mortoizesAuctions.args.marketSettings.args.bidDiscount.name,A:L('Starting bid discount (%)','Kezdőlicit engedménye (%)'))
 local owned=A.panels.Owned.table;A:ShowWindow('Owned');A:Render()
 eq(owned.headerCells[3]:GetText(),A:L('Starting bid','Kezdőlicit'))
 eq(owned.headerCells[4]:GetText(),A:L('Current bid','Aktuális licit'))

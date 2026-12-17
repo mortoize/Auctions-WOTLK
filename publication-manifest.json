@@ -17,6 +17,7 @@
     "Development/IntegrationFixtures/integration_profiles335.lua",
     "Development/IntegrationFixtures/integration_whisper335.lua",
     "Development/IntegrationPatches/CellPullInteger.json",
+    "Development/elvui7_gate.py",
     "Development/import_professions.py",
     "Development/integration-architecture.json",
     "Development/integration-lock.json",
@@ -38,6 +39,7 @@
     "Development/test_design_identity.py",
     "Development/test_disenchant_click.py",
     "Development/test_display_labels.py",
+    "Development/test_ec_navigation.py",
     "Development/test_elvui_design.py",
     "Development/test_help_dialog.py",
     "Development/test_input_focus.py",
@@ -56,6 +58,7 @@
     "Development/test_release_integration_gate.py",
     "Development/test_skillet_capture.py",
     "Development/test_terminology_layout.py",
+    "Development/test_tooltip_detail.py",
     "Development/test_workspace.py",
     "Development/tests/auction_host.lua",
     "Development/tests/browse_comparisons.lua",
@@ -348,7 +351,6 @@
     "docs/zhTW/trouble.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/elvui7_gate.py"
+    "requirements-ci.txt"
   ]
 }

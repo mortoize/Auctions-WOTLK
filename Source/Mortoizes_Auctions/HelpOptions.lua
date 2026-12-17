@@ -1,3 +1,12 @@
+-- Route only this addon's ElvUI pages through the optional owned adapter.
+local function MortoizeSelectGroup(dialog, app, ...)
+ local engine = ElvUI and ElvUI[1]
+ if app == 'ElvUI' and engine and engine.Mortoize and type(engine.Mortoize.SelectOptionsPath) == 'function' and type(engine.MortoizeOpenOptions) == 'function' then
+  return engine:MortoizeOpenOptions({...})
+ end
+ return dialog:SelectGroup(app, ...)
+end
+-- End owned options route adapter.
 local A=MortoizesAuctions
 local E=ElvUI[1]
 local reader={topic='start',query=''}
@@ -23,7 +32,7 @@ function A:HelpTopic()
 end
 local function selectTopic()
  local dialog=E.Libs and E.Libs.AceConfigDialog
- if dialog and dialog.SelectGroup then dialog:SelectGroup('ElvUI','mortoizesAuctions','help',A:HelpTopic()) end
+ if dialog and dialog.SelectGroup then MortoizeSelectGroup(dialog, 'ElvUI','mortoizesAuctions','help',A:HelpTopic()) end
  local registry=E.Libs and E.Libs.AceConfigRegistry
  if registry and registry.NotifyChange then registry:NotifyChange('ElvUI') end
 end

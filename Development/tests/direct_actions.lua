@@ -6,9 +6,9 @@ A.Confirm=function() error('Unexpected second confirmation') end
 local E=ElvUI[1];local closed=false;local shown=A.ShowProfessionGuide
 E.Config_CloseWindow=function() closed=true end
 A.ShowProfessionGuide=function(self) ok(closed,'options closed before guide opens');return shown(self) end
-E.Options.args.mortoizesAuctions.args.professionGuide.func();ok(A.professionGuide:IsShown());ok(not A.ah,'EC opens guide outside AH')
+E.Options.args.mortoizesAuctions.args.general.args.professionGuide.func();ok(A.professionGuide:IsShown());ok(not A.ah,'EC opens guide outside AH')
 A.professionGuide:Hide();closed=false;E.Config_CloseWindow=nil;E.Libs={AceConfigDialog={Close=function(_,name) eq(name,'ElvUI');closed=true end}}
-E.Options.args.mortoizesAuctions.args.professionGuide.func();ok(A.professionGuide:IsShown(),'existing guide reopened')
+E.Options.args.mortoizesAuctions.args.general.args.professionGuide.func();ok(A.professionGuide:IsShown(),'existing guide reopened')
 A.ShowProfessionGuide=shown
 local calls=0;local set=GameTooltip.SetHyperlink
 GameTooltip.SetHyperlink=function(self,raw) calls=calls+1;assert(raw:match('^item:%d+'),'Unknown link type');self.hyperlink=raw end

@@ -123,14 +123,30 @@ function A:IndexWorkshopCrafters()
 end
 function A:WorkshopItemText(key,tooltip)
  local lines={}
+ local compact=tooltip and self.db.settings.itemTooltipDetail=='compact'
  local notes=self.db.workshopNotes or {}
  if notes[key] and (not tooltip or self.db.settings.showRecipeNotes) then lines[#lines+1]=notes[key] end
  if not tonumber(key) then return table.concat(lines,'\n') end
  local realm=GetRealmName()..'/'
  local crafters=self:WorkshopCrafters(key)
- if #crafters>0 and (not tooltip or self.db.settings.showRecipeCrafters) then lines[#lines+1]=self:L('Crafters','Készítők')..' • '..table.concat(crafters,', ') end
+ if #crafters>0 and (not tooltip or self.db.settings.showRecipeCrafters) then lines[#lines+1]=self:L('Crafters','Készítők')..' • '..(compact and tostring(#crafters)or table.concat(crafters,', ')) end
  if tooltip and not self.db.settings.showRecipeStock then return table.concat(lines,'\n') end
- local owners=self:WorkshopStock(key).owners
+ local stock=self:WorkshopStock(key);local owners=stock.owners
+ if compact then
+  if next(owners)then
+   local bags,bank,oldest,unknown=0,0,nil,false
+   for _,c in pairs(owners)do
+    bags=bags+c.bags;bank=bank+c.bank
+    for _,field in ipairs({'bagSource','bankSource'})do
+     local amount=field=='bagSource'and c.bags or c.bank
+     if amount>0 then local stamp=c[field];if type(stamp)=='number'then oldest=math.min(oldest or stamp,stamp)else unknown=true end end
+    end
+   end
+   lines[#lines+1]=self:L('Known saved stock','Ismert mentett készlet')..' • '..self:L('bags','táska')..' '..bags..' / '..self:L('bank','bank')..' '..bank
+   lines[#lines+1]=(oldest and date('%m-%d %H:%M',oldest)or self:L('Unknown freshness','Ismeretlen frissesség'))..(unknown and self:L('; partly unknown','; részben ismeretlen')or'')..self:L('; details in Workshop','; részletek a Műhelyben')
+  end
+  return table.concat(lines,'\n')
+ end
  local function stamp(source)
   if type(source)=='number' then return ' ('..date('%m-%d %H:%M',source)..')' end
   return source and (' ('..source..')') or ''

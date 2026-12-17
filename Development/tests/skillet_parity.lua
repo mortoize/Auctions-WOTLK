@@ -28,7 +28,7 @@ local nativeInfo=GetTradeSkillInfo
 GetTradeSkillInfo=function(i) local name,kind,_,open=nativeInfo(i);return name,kind,i==2 and 5 or 0,open end
 GetTradeSkillListLink=function() return '|Htrade:197|h[Tailoring]|h' end
 local shared;ChatEdit_InsertLink=function(value) shared=value;return true end
-INIT();drain()
+INIT();drain();A.db.settings.itemTooltipDetail='verbose'
 local route=A:ProfessionRoute('197')
 A:ShowRecipePicker(route.id);local f=A.recipePicker;local p=A.workshop
 selectChoice(f.sort,'name')

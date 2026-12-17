@@ -1,5 +1,5 @@
 local A=MortoizesAuctions
-INIT();drain();A:Event('AUCTION_HOUSE_SHOW');drain()
+INIT();drain();A.db.settings.itemTooltipDetail='verbose';A:Event('AUCTION_HOUSE_SHOW');drain()
 local n=0;local function ok(v,m) assert(v,m);n=n+1 end
 local recipe={id=1,name='Fish Feast',profession='Cooking',reagents={{200,2},{201,1}},outputs={{300,1,1}},nummade=1,maxmade=1}
 A.db.nativeRecipes={[A:Character()]={recipes={[1]=recipe},at=A:Now()}}
