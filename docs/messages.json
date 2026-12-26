@@ -3747,7 +3747,7 @@
     },
     "FISHING_79CEA8FF": {
       "enUS": "Fishing",
-      "huHU": "Horgászat",
+      "huHU": "Fishing",
       "deDE": "Fischerei",
       "frFR": "Pêche",
       "esES": "Pesca",
@@ -11102,7 +11102,7 @@
       "zhTW": "(d) 國家"
     },
     "DETAIL_9C0211C5": {
-      "enUS": "detail",
+      "enUS": "The Warmane guide lists a vendor recipe. Materials include both herbs and the Imbued Vial.",
       "huHU": "A recept forrását a Warmane guide vendorosként jelzi. A lista a két herböt és az Imbued Vialt tartalmazza.",
       "deDE": "Detailangaben",
       "frFR": "détail",
@@ -11186,8 +11186,8 @@
       "zhTW": "上次檢查時未觀察到買斷"
     },
     "NORESULTS_86AC49AA": {
-      "enUS": "noResults",
-      "huHU": "noeredmények",
+      "enUS": "No results",
+      "huHU": "Nincs találat",
       "deDE": "noResults",
       "frFR": "Aucun résultat",
       "esES": "noResultados",
@@ -13399,7 +13399,6 @@
     " nap árak; ": "D_PRICES_334896AD",
     "d)": "D_013472D2",
     " nap)": "D_013472D2",
-    "detail": "DETAIL_9C0211C5",
     "h / ": "H_0C4F6DE3",
     " ó / ": "H_0C4F6DE3",
     "ilvl max": "ILVL_MAX_84D6097D",
@@ -13410,7 +13409,6 @@
     " hó összesítés\n": "M_SUMMARIES_FF6D8151",
     "no observed buyouts on last check": "NO_OBSERVED_BUYOUTS_ON_LAST_CHECK_6AC4930D",
     "utolsó ellenőrzéskor nem láttunk kivásárlási ajánlatot": "NO_OBSERVED_BUYOUTS_ON_LAST_CHECK_6AC4930D",
-    "noResults": "NORESULTS_86AC49AA",
     "partial": "PARTIAL_9834A14A",
     "részleges": "PARTIAL_9834A14A",
     "recipe": "RECIPE_E1D8E552",
@@ -13529,7 +13527,8 @@
     "Az idősáv nem pontos lejárati idő. A visszavonás nem jelenti, hogy az item már visszakerült a táskádba.": "TIME_BANDS_ARE_NOT_EXACT_EXPIRY_TIMES_CANCELLING_DOE_ABC8F471",
     "Ismeretlen item; nyisd meg a tooltipjét és próbáld újra.": "UNKNOWN_ITEM_OPEN_ITS_TOOLTIP_AND_RETRY_E3B9EA68",
     "Örökölt itemszabály használata": "USE_INHERITED_ITEM_RULE_0CA6DDB4",
-    "Itemadatokra vár.": "WAITING_FOR_ITEM_INFORMATION_D13EEE70"
+    "Itemadatokra vár.": "WAITING_FOR_ITEM_INFORMATION_D13EEE70",
+    "No results": "NORESULTS_86AC49AA"
   },
   "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency.",
   "reviewed_hungarian": [
@@ -13543,12 +13542,14 @@
     "COPY_SELECTED_ITEM_RULE_D2916162",
     "CREATE_A_NAMED_GROUP_MEMBERS_ARE_ITEM_IDS_OR_EXACT_V_44331CF0",
     "DEFENSE_RATING_MEANS_AN_ITEM_STAT_ITEM_LEVEL_AND_REQ_B44F5746",
+    "DETAIL_9C0211C5",
     "DISENCHANT_SELECTED_ITEM_2F7F5D31",
     "EXACT_ITEM_NAME_B191C3E1",
     "EXTRA_ITEM_ALLOWED_34C203FC",
     "EXTRA_ITEM_DD008160",
     "FILTER_STORED_ITEMS_242DF9AA",
     "FINISH_THE_CURRENT_SPELL_FIRST_8B190B9B",
+    "FISHING_79CEA8FF",
     "INVALID_ITEM_ID_KEY_B03E9508",
     "INVALID_ITEM_QUANTITY_OR_PRICE_FC5F4821",
     "INVENTORY_AND_COMPETITORS_STAY_VISIBLE_TOGETHER_SELE_0B8137C1",
@@ -13578,6 +13579,7 @@
     "MIN_ITEM_LEVEL_ILVL_FBB6FA24",
     "MOB_DROP_07AAB87B",
     "NAME_ITEM_LINK_F049F85B",
+    "NORESULTS_86AC49AA",
     "NOT_ENOUGH_AVAILABLE_ITEMS_OR_STACK_TOO_LARGE_6059E435",
     "NO_AVAILABLE_ITEMS_TO_POST_184A3C1B",
     "NO_COMPETITOR_SCAN_FOR_THE_SELECTED_ITEM_YET_081A62E4",
@@ -13603,6 +13605,7 @@
     "STOP_THE_SEARCH_BEFORE_LOADING_AN_ITEM_F0815153",
     "THE_SELECTED_ITEM_CHANGED_REVIEW_THE_REFRESHED_SELEC_8871BDCA",
     "THE_SPELL_DID_NOT_START_CHECK_THE_GAME_ERROR_THEN_CL_D46FCD8A",
+    "THE_WARMANE_GUIDE_LISTS_A_VENDOR_RECIPE_MATERIALS_IN_A123F5A1",
     "TIME_BANDS_ARE_NOT_EXACT_EXPIRY_TIMES_CANCELLING_DOE_ABC8F471",
     "UNKNOWN_ITEM_OPEN_ITS_TOOLTIP_AND_RETRY_E3B9EA68",
     "USE_INHERITED_ITEM_RULE_0CA6DDB4",

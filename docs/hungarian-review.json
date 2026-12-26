@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "policy": "wotlk-hungarian-localization/2026-12-26",
+  "reviewed_messages": {
+    "NORESULTS_86AC49AA": {
+      "enUS": "No results",
+      "huHU": "Nincs találat",
+      "audit_id": "HU-251",
+      "category": "meaning_or_operation"
+    },
+    "DETAIL_9C0211C5": {
+      "enUS": "The Warmane guide lists a vendor recipe. Materials include both herbs and the Imbued Vial.",
+      "huHU": "A recept forrását a Warmane guide vendorosként jelzi. A lista a két herböt és az Imbued Vialt tartalmazza.",
+      "audit_id": "HU-277",
+      "category": "source_pair_corruption"
+    },
+    "FISHING_79CEA8FF": {
+      "enUS": "Fishing",
+      "huHU": "Fishing",
+      "audit_id": "HU-295",
+      "category": "protected_name_or_term"
+    },
+    "THE_WARMANE_GUIDE_LISTS_A_VENDOR_RECIPE_MATERIALS_IN_A123F5A1": {
+      "enUS": "The Warmane guide lists a vendor recipe. Materials include both herbs and the Imbued Vial.",
+      "huHU": "A recept forrását a Warmane guide vendorosként jelzi. A lista a két herböt és az Imbued Vialt tartalmazza.",
+      "audit_id": "HU-277",
+      "category": "canonical_duplicate_route"
+    }
+  },
+  "excluded_source_literals": {
+    "noResults": "data_key",
+    "detail": "data_key"
+  },
+  "native_aliases": []
+}
