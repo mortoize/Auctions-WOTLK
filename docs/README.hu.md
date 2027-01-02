@@ -1,15 +1,15 @@
 # Auctions-WOTLK
 
-> A `0.2.3-RC5` verzió dokumentációja (RC előkiadás).
+> A 0.2.9 stabil verzió dokumentációja.
 
 Auction House workflows, profession goals and controlled purchase operations.
 
-Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.2.2-RC3.
+Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.2.9.
 
 <!-- installer-download:start -->
-**Telepíthető ZIP letöltése:** [Auctions-WOTLK-0.2.2-RC3.zip](https://github.com/mortoize/Auctions-WOTLK/releases/download/v0.2.9-RC1/Auctions-WOTLK-0.2.9-RC1.zip)
+**Telepíthető stabil ZIP** [Auctions-WOTLK-0.2.9.zip](https://github.com/mortoize/Auctions-WOTLK/releases/download/v0.2.9/Auctions-WOTLK-0.2.9.zip)
 
-[Kiadási leírás és SHA256 ellenőrzőösszeg](https://github.com/mortoize/Auctions-WOTLK/releases/tag/v0.2.2-RC3). Ez RC/beta prerelease; a ZIP tartós kiadási melléklet, bejelentkezés nélkül letölthető. A GitHub `releases/latest` rövidítése nem listáz prerelease-t. Az automatikus **Source code (zip)** fejlesztői forrás, nem a telepítő.
+[Kiadási leírás és SHA256-ellenőrzőösszeg](https://github.com/mortoize/Auctions-WOTLK/releases/tag/v0.2.9)
 <!-- installer-download:end -->
 
 
